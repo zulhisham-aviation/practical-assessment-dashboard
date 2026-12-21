@@ -17,7 +17,7 @@ Tiada data pelajar disimpan dalam GitHub. GitHub hanya menyimpan kod laman web.
 3. Pilih fungsi **setup** → Run → Review permissions → Advanced → Go to project (unsafe) → Allow.
    *Execution log* memaparkan pautan database dan **PIN pengajar**.
 4. Pilih **importAllFromTrackingFolder** → Run (import fail `Sem N - x/yyyy Practical Assessment Tracking`).
-5. Isi lajur **Matric** dalam sheet *Students* (nama fail gambar = no. matrik), kemudian Run **linkPhotos**. Pelajar juga boleh pautkan gambar sendiri di skrin Kemaskini.
+5. Run **linkFromChecklists**: no. matrik diambil dari fail `AMT_xxxxx_checklist.docx` (padanan No. IC) dan gambar dipautkan. Pelajar juga boleh pautkan gambar sendiri di skrin Kemaskini.
 6. **Deploy → New deployment → Web app**: Execute as **Me**, Who has access **Anyone** → salin URL `/exec`.
 
 ## Langkah 2 — Sambungkan laman
