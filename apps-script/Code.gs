@@ -5,7 +5,7 @@
  * LANGKAH PERTAMA (sekali sahaja, dari editor Apps Script):
  *   1. Jalankan  setup()                      -> cipta database + senarai batch dari folder gambar
  *   2. Jalankan  importAllFromTrackingFolder() -> import semua fail "Sem N - x/yyyy Practical Assessment Tracking"
- *   3. Isi lajur Matric dalam sheet Students (atau biar pelajar isi sendiri), kemudian jalankan linkPhotos()
+ *   3. Jalankan  linkFromChecklists()  -> isi no. matrik dari fail AMT_xxxxx_checklist.docx & pautkan gambar
  *   4. Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone)
  *   PIN pengajar dipaparkan dalam Execution log selepas setup(). Tukar dengan setAdminPin('123456').
  */
@@ -315,6 +315,53 @@ function linkPhotos() {
   Logger.log('Gambar dipautkan: ' + n);
 }
 
+/** Baca fail "AMT_xxxxx_checklist.docx" (NAMA | NO. IC | NO MATRIK) dalam folder gambar,
+ *  isi lajur Matric pelajar ikut No. KP, kemudian pautkan gambar. */
+function linkFromChecklists() {
+  ownerOnly_();
+  const ss = db_();
+  const icToMatric = {};
+  const it = DriveApp.getFolderById(CONFIG.PHOTO_ROOT_ID).getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    if (!/checklist/i.test(f.getName())) continue;
+    let tmp = '';
+    try {
+      let id = f.getId();
+      if (f.getMimeType() !== MimeType.GOOGLE_DOCS) {
+        const res = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/copy?supportsAllDrives=true', {
+          method: 'post', contentType: 'application/json', headers: auth_(), muteHttpExceptions: true,
+          payload: JSON.stringify({ name: '_tmp_checklist_' + f.getName(), mimeType: 'application/vnd.google-apps.document' }) });
+        if (res.getResponseCode() !== 200) throw new Error(res.getContentText().slice(0, 150));
+        id = tmp = JSON.parse(res.getContentText()).id;
+      }
+      const html = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=text%2Fhtml',
+        { headers: auth_(), muteHttpExceptions: true }).getContentText();
+      let icC = -1, mC = -1, n = 0;
+      (html.match(/<tr[\s\S]*?<\/tr>/gi) || []).forEach(tr => {
+        const cells = (tr.match(/<td[\s\S]*?<\/td>/gi) || []).map(td => td.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim());
+        const ic = cells.findIndex(x => /^NO\.?\s*(IC|K\/?P)/i.test(x)), mm = cells.findIndex(x => /MATRI/i.test(x));
+        if (ic > -1 && mm > -1) { icC = ic; mC = mm; return; }
+        if (icC < 0) return;
+        const k = normIc_(cells[icC]), m = String(cells[mC] || '').replace(/\s+/g, '');
+        if (k && /^[A-Za-z0-9-]{4,20}$/.test(m)) { icToMatric[k] = m; n++; }
+      });
+      Logger.log('✓ ' + f.getName() + ' : ' + n + ' pelajar');
+    } catch (e) { Logger.log('✗ ' + f.getName() + ' : ' + e.message); }
+    finally { if (tmp) DriveApp.getFileById(tmp).setTrashed(true); }
+  }
+  const sh = ss.getSheetByName(SH.STU);
+  let n = 0;
+  rows_(ss, SH.STU).forEach(s => {
+    if (s.Matric) return;
+    const m = icToMatric[normIc_(s.IC)];
+    if (m) { sh.getRange(s._row, 6).setValue(m); n++; }
+  });
+  SpreadsheetApp.flush();
+  Logger.log('No. matrik diisi: ' + n + ' pelajar');
+  linkPhotos();
+}
+
 /* ===================== DALAMAN ===================== */
 function db_() {
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
@@ -333,6 +380,7 @@ function recFor_(ss, sid) {
   return o;
 }
 function findStudent_(ss, sid) { return rows_(ss, SH.STU).filter(s => s.StudentId === String(sid))[0]; }
+function normIc_(s) { return String(s || '').replace(/\D/g, '').replace(/^0+/, ''); }
 function icMatch_(a, b) {
   const n = s => String(s || '').replace(/\D/g, '').replace(/^0+/, '');
   return !!n(a) && n(a) === n(b);
