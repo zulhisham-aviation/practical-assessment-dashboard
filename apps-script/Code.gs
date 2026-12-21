@@ -6,6 +6,7 @@
  *   1. Jalankan  setup()                      -> cipta database + senarai batch dari folder gambar
  *   2. Jalankan  importAllFromTrackingFolder() -> import semua fail "Sem N - x/yyyy Practical Assessment Tracking"
  *   3. Jalankan  linkFromChecklists()  -> isi no. matrik dari fail AMT_xxxxx_checklist.docx & pautkan gambar
+ *      Jalankan  photosFromChecklists() -> ambil gambar terus dari checklist untuk pelajar yang masih tiada gambar
  *   4. Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone)
  *   PIN pengajar dipaparkan dalam Execution log selepas setup(). Tukar dengan setAdminPin('123456').
  */
@@ -315,16 +316,21 @@ function linkPhotos() {
   Logger.log('Gambar dipautkan: ' + n);
 }
 
-/** Baca fail "AMT_xxxxx_checklist.docx" (NAMA | NO. IC | NO MATRIK) dalam folder gambar,
- *  isi lajur Matric pelajar ikut No. KP, kemudian pautkan gambar. */
+/** Baca fail "AMT_xxxxx_checklist.docx" (NAMA | NO. IC | NO MATRIK) dalam folder gambar.
+ *  Padanan ikut NAMA dalam batch yang sama (nombor batch dari nama fail, cth. 22025).
+ *  Lajur Matric dan IC pelajar dikemas kini dari checklist, kemudian gambar dipautkan semula. */
 function linkFromChecklists() {
   ownerOnly_();
   const ss = db_();
-  const icToMatric = {};
+  const sh = ss.getSheetByName(SH.STU);
+  const students = rows_(ss, SH.STU);
   const it = DriveApp.getFolderById(CONFIG.PHOTO_ROOT_ID).getFiles();
+  let total = 0, miss = [];
   while (it.hasNext()) {
     const f = it.next();
-    if (!/checklist/i.test(f.getName())) continue;
+    const bm = f.getName().match(/checklist/i) && f.getName().match(/([12]\d{4})/);
+    if (!bm) continue;
+    const batchId = bm[1];
     let tmp = '';
     try {
       let id = f.getId();
@@ -337,29 +343,105 @@ function linkFromChecklists() {
       }
       const html = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=text%2Fhtml',
         { headers: auth_(), muteHttpExceptions: true }).getContentText();
-      let icC = -1, mC = -1, n = 0;
+      let nC = -1, icC = -1, mC = -1;
+      const list = [];
       (html.match(/<tr[\s\S]*?<\/tr>/gi) || []).forEach(tr => {
-        const cells = (tr.match(/<td[\s\S]*?<\/td>/gi) || []).map(td => td.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim());
-        const ic = cells.findIndex(x => /^NO\.?\s*(IC|K\/?P)/i.test(x)), mm = cells.findIndex(x => /MATRI/i.test(x));
-        if (ic > -1 && mm > -1) { icC = ic; mC = mm; return; }
-        if (icC < 0) return;
-        const k = normIc_(cells[icC]), m = String(cells[mC] || '').replace(/\s+/g, '');
-        if (k && /^[A-Za-z0-9-]{4,20}$/.test(m)) { icToMatric[k] = m; n++; }
+        const cells = (tr.match(/<td[\s\S]*?<\/td>/gi) || []).map(td => td.replace(/<[^>]+>/g, ' ')
+          .replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim());
+        const n = cells.findIndex(x => /^NAMA$|^NAME$/i.test(x)), ic = cells.findIndex(x => /^NO\.?\s*(IC|K\/?P)/i.test(x)),
+              mm = cells.findIndex(x => /MATRI/i.test(x));
+        if (n > -1 && mm > -1) { nC = n; icC = ic; mC = mm; return; }
+        if (nC < 0 || !cells[nC]) return;
+        const m = String(cells[mC] || '').replace(/\s+/g, '');
+        if (!/^[A-Za-z0-9-]{4,20}$/.test(m)) return;
+        list.push({ name: cells[nC], key: nameKey_(cells[nC]), ic: icC > -1 ? cells[icC] : '', matric: m });
       });
-      Logger.log('✓ ' + f.getName() + ' : ' + n + ' pelajar');
+      const inBatch = students.filter(s => String(s.BatchId) === batchId);
+      let n = 0;
+      inBatch.forEach(s => {
+        const k = nameKey_(s.Name);
+        let hit = list.filter(x => x.key === k)[0];
+        if (!hit) {
+          let best = null, bestScore = 0;
+          list.forEach(x => { const sc = nameScore_(k, x.key); if (sc > bestScore) { bestScore = sc; best = x; } });
+          if (bestScore >= 0.75) hit = best;
+        }
+        if (hit) {
+          sh.getRange(s._row, 5, 1, 3).setValues([[hit.ic || s.IC, hit.matric, '']]);
+          n++;
+        } else {
+          sh.getRange(s._row, 6, 1, 2).setValues([['', '']]);
+          miss.push(batchId + ': ' + s.Name);
+        }
+      });
+      total += n;
+      Logger.log('✓ ' + f.getName() + ' → batch ' + batchId + ' : ' + n + '/' + inBatch.length + ' dipadankan');
     } catch (e) { Logger.log('✗ ' + f.getName() + ' : ' + e.message); }
     finally { if (tmp) DriveApp.getFileById(tmp).setTrashed(true); }
   }
-  const sh = ss.getSheetByName(SH.STU);
-  let n = 0;
-  rows_(ss, SH.STU).forEach(s => {
-    if (s.Matric) return;
-    const m = icToMatric[normIc_(s.IC)];
-    if (m) { sh.getRange(s._row, 6).setValue(m); n++; }
-  });
   SpreadsheetApp.flush();
-  Logger.log('No. matrik diisi: ' + n + ' pelajar');
+  Logger.log('Jumlah dipadankan: ' + total);
+  if (miss.length) Logger.log('Tidak dijumpai dalam checklist (' + miss.length + '):\n' + miss.join('\n'));
   linkPhotos();
+}
+/** Ambil gambar pelajar terus dari fail checklist .docx (gambar & no. matrik dalam baris yang sama),
+ *  untuk pelajar yang ada no. matrik tetapi belum ada gambar. Gambar disimpan dalam folder
+ *  "Gambar dari checklist (PA Tracker)" di dalam folder gambar utama. */
+function photosFromChecklists() {
+  ownerOnly_();
+  const ss = db_(), sh = ss.getSheetByName(SH.STU);
+  const need = {};
+  rows_(ss, SH.STU).forEach(s => { if (s.Matric && !s.PhotoFileId) need[String(s.Matric).trim().toUpperCase()] = s._row; });
+  if (!Object.keys(need).length) { Logger.log('Semua pelajar bermatrik sudah ada gambar.'); return; }
+  const root = DriveApp.getFolderById(CONFIG.PHOTO_ROOT_ID);
+  const outName = 'Gambar dari checklist (PA Tracker)';
+  const oi = root.getFoldersByName(outName);
+  const out = oi.hasNext() ? oi.next() : root.createFolder(outName);
+  let n = 0;
+  const it = root.getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    if (!/checklist/i.test(f.getName()) || !/\.docx$/i.test(f.getName())) continue;
+    try {
+      const parts = {};
+      Utilities.unzip(f.getBlob().setContentType('application/zip')).forEach(b => parts[b.getName()] = b);
+      const doc = parts['word/document.xml'].getDataAsString('UTF-8');
+      const rels = parts['word/_rels/document.xml.rels'].getDataAsString('UTF-8');
+      const relMap = {};
+      (rels.match(/<Relationship\b[^>]*>/g) || []).forEach(r => {
+        const id = (r.match(/Id="([^"]+)"/) || [])[1], t = (r.match(/Target="([^"]+)"/) || [])[1];
+        if (id && t) relMap[id] = 'word/' + t.replace(/^\.?\//, '');
+      });
+      let k = 0;
+      (doc.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g) || []).forEach(tr => {
+        const emb = (tr.match(/r:embed="([^"]+)"/) || [])[1];
+        if (!emb) return;
+        const text = (tr.split(/<w:tc[\s>]/).map(tc => (tc.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g) || [])
+          .map(t => t.replace(/<[^>]+>/g, '')).join(''))).join(' | ');
+        const m = (text.match(/\b(1\d{7})\b/) || [])[1];
+        if (!m || !need[m]) return;
+        const img = parts[relMap[emb]];
+        if (!img) return;
+        const ext = ((relMap[emb].match(/\.(\w+)$/) || [])[1] || 'jpg').toLowerCase();
+        const file = out.createFile(img.copyBlob().setName(m + '.' + ext));
+        sh.getRange(need[m], 7).setValue(file.getId());
+        delete need[m]; n++; k++;
+      });
+      Logger.log('✓ ' + f.getName() + ' : ' + k + ' gambar');
+    } catch (e) { Logger.log('✗ ' + f.getName() + ' : ' + e.message); }
+  }
+  Logger.log('Gambar diambil dari checklist: ' + n + '. Masih tiada gambar: ' + Object.keys(need).length +
+    (Object.keys(need).length ? ' (' + Object.keys(need).join(', ') + ')' : ''));
+}
+function nameKey_(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/@.*$/, ' ').replace(/\b(BIN|BINTI|BT|B|A\/L|A\/P|AL|AP)\b/g, ' ')
+    .replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim();
+}
+function nameScore_(a, b) {
+  const A = a.split(' ').filter(Boolean), B = b.split(' ').filter(Boolean);
+  if (!A.length || !B.length) return 0;
+  const hit = A.filter(w => B.indexOf(w) > -1).length;
+  return hit / Math.max(A.length, B.length);
 }
 
 /* ===================== DALAMAN ===================== */
