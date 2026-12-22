@@ -278,12 +278,164 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(0,0,0,.08);border-top-color:var(--a);animation:rot 0.9s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 .fade{animation:fd .5s ease both}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Shell korporat ---------- */
+:root{--navy:#0B1F3A;--navy2:#132C50;--gold:#C8A24A;--side:236px}
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:45;background:linear-gradient(180deg,#0B1F3A,#07162B);color:#dfe6f2;display:flex;flex-direction:column;padding:18px 14px;box-shadow:8px 0 30px -18px rgba(0,0,0,.5)}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 6px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand .bl{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy);background:linear-gradient(140deg,#F1D99A,var(--gold));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(200,162,74,.7);overflow:hidden;flex:none}
+.brand .bl img{width:84%;height:84%;object-fit:contain}
+.brand b{display:block;font-size:14.5px;color:#fff;letter-spacing:-.01em}
+.brand small{font-size:11.5px;color:rgba(223,230,242,.6)}
+.snav{display:grid;gap:3px;margin-top:10px}
+.snav .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(223,230,242,.42);margin:14px 12px 5px}
+.snav button{display:flex;align-items:center;gap:11px;border:0;background:none;color:inherit;font-size:14px;font-weight:550;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;position:relative;transition:background .2s,color .2s}
+.snav button svg{width:19px;height:19px;flex:none;opacity:.9}
+.snav button:hover{background:rgba(255,255,255,.06)}
+.snav button.on{background:rgba(200,162,74,.15);color:#fff}
+.snav button.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--gold)}
+.side-foot{margin-top:auto;font-size:11px;color:rgba(223,230,242,.55);padding:14px 10px 2px;border-top:1px solid rgba(255,255,255,.08);line-height:1.55}
+.side-foot b{color:var(--gold);font-size:12.5px;letter-spacing:.05em}
+.wrap{margin-left:var(--side);max-width:none;padding-left:26px;padding-right:26px}
+.wrap>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.wrap>main>*:not(.carousel){max-width:1180px;margin-left:auto;margin-right:auto}
+.seg{display:none}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ato{font-size:11px;font-weight:800;letter-spacing:.08em;padding:7px 11px;border-radius:99px;background:var(--navy);color:var(--gold)}
+.chip2{font-size:12px;color:var(--ink2);font-weight:550}
+@media (max-width:900px){
+  .side{top:auto;bottom:0;right:0;width:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -16px rgba(0,0,0,.5)}
+  .brand,.side-foot,.snav .lbl{display:none}
+  .snav{display:flex;margin:0;width:100%;justify-content:space-around;gap:0}
+  .snav button{flex-direction:column;gap:3px;font-size:10.5px;padding:6px 2px;flex:1;align-items:center;border-radius:10px}
+  .snav button.on::before{left:30%;right:30%;top:-6px;bottom:auto;width:auto;height:3px}
+  .wrap{margin-left:0;padding-left:14px;padding-right:14px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .savebar{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .hd-right .chip2{display:none}
+}
+/* ---------- Ticker ---------- */
+.ticker{margin-top:12px;border-radius:14px;background:var(--navy);color:#e8edf6;overflow:hidden;white-space:nowrap;font-size:12.5px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tk-track{display:inline-flex;gap:38px;padding:10px 0;animation:tk 70s linear infinite;will-change:transform}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-track span{display:inline-flex;align-items:center;gap:8px}
+.tk-track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.tk-track b{color:#fff;font-weight:650}
+.tk-track em{font-style:normal;color:var(--gold);font-weight:700}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* ---------- Banner + enjin 3D ---------- */
+.banner{margin-top:26px;border-radius:34px;overflow:hidden;position:relative;color:#eef2f8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  background:radial-gradient(700px 420px at 85% 40%,color-mix(in srgb,var(--a) 42%,transparent),transparent 70%),linear-gradient(150deg,#0E2546,#081629 70%);
+  box-shadow:0 40px 80px -40px rgba(8,22,41,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px)}
+.bn-info{padding:30px 30px 26px;position:relative;z-index:1;display:flex;flex-direction:column}
+.bn-eye{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.banner h2{font-size:clamp(30px,4.2vw,48px);line-height:1.02;margin:10px 0 6px;letter-spacing:-.035em;font-weight:800;color:#fff}
+.bn-sub{margin:0;color:rgba(238,242,248,.7);font-size:14.5px;max-width:440px}
+.bn-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:auto;padding-top:24px}
+.bn-stats div{padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.bn-stats div:first-child{border-radius:16px 0 0 0}.bn-stats div:nth-child(3){border-radius:0 16px 0 0}.bn-stats div:nth-child(4){border-radius:0 0 0 16px}.bn-stats div:last-child{border-radius:0 0 16px 0}
+.bn-stats b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.bn-stats span{font-size:11.5px;color:rgba(238,242,248,.62);font-weight:550}
+.eng{position:relative;min-height:380px;z-index:1;cursor:grab;touch-action:pan-y}
+.eng canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.eng-ui{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;z-index:3;pointer-events:none;flex-wrap:wrap}
+.eng-ui button{pointer-events:auto;border:1px solid rgba(255,255,255,.2);background:rgba(8,22,41,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:12.5px;padding:9px 14px;border-radius:99px;cursor:pointer}
+.eng-leg{display:flex;gap:10px;font-size:11px;color:rgba(238,242,248,.75);background:rgba(8,22,41,.45);padding:7px 10px;border-radius:99px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.eng-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.eng-lab{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-100%);opacity:0;transition:opacity .4s;white-space:nowrap}
+.eng-lab div{background:rgba(8,22,41,.78);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:10px;padding:6px 9px;font-size:11px;color:#dfe6f2;line-height:1.35}
+.eng-lab b{color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.eng-lab::after{content:"";display:block;width:1px;height:16px;background:linear-gradient(var(--gold),transparent);margin:0 auto}
+.eng.exp .eng-lab{opacity:1}
+.eng-lab.dn{transform:translate(-50%,0);display:flex;flex-direction:column-reverse;align-items:center}
+.eng-lab.dn::after{background:linear-gradient(transparent,var(--gold))}
+.eng{overflow:hidden}
+.eng.sm{min-height:270px;margin-top:16px;border-radius:22px;background:radial-gradient(420px 260px at 70% 40%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),linear-gradient(150deg,#0E2546,#081629)}
+@media (max-width:900px){.eng-lab div{font-size:10px;padding:4px 7px}.eng{min-height:340px}.eng.sm{min-height:250px;order:0}}
+.eng-hint{position:absolute;top:14px;right:16px;font-size:11px;color:rgba(238,242,248,.55);z-index:2;pointer-events:none}
+.eng-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(238,242,248,.5);font-size:13px}
+@media (max-width:900px){.banner{grid-template-columns:1fr}.eng{min-height:300px;order:-1}.bn-info{padding:22px 18px 18px}.bn-stats b{font-size:20px}}
+/* ---------- Analisis ---------- */
+.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:40px 0 14px;flex-wrap:wrap}
+.sech h3{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;font-weight:800;color:var(--navy)}
+.sech p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.ana{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.acard{grid-column:span 4;background:#fff;border-radius:24px;padding:18px 18px 16px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -26px rgba(11,31,58,.35);border:1px solid rgba(11,31,58,.06);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s;min-width:0}
+.acard.w6{grid-column:span 6}.acard.w8{grid-column:span 8}.acard.w12{grid-column:span 12}
+.acard:hover{box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(11,31,58,.45)}
+.acard h5{margin:0;font-size:15px;letter-spacing:-.01em;color:var(--navy);display:flex;align-items:center;gap:8px}
+.acard h5 .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 22%,#fff),color-mix(in srgb,var(--a) 8%,#fff));box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px var(--a);font-size:14px}
+.ahint{font-size:12px;color:var(--ink3);margin:3px 0 12px;text-align:left}
+.big{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--navy);line-height:1}
+.stack{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#eef1f6;margin:10px 0 10px}
+.stack i{display:block;height:100%}
+.kv{display:grid;gap:7px}
+.kv div{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}
+.kv div span{display:flex;align-items:center;gap:7px;color:var(--ink2)}
+.kv div b{font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.funnel{display:grid;gap:8px;margin-top:4px}
+.fn{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:12.5px}
+.fn .bar{background:#eef1f6;height:22px;border-radius:7px}
+.fn .bar i{border-radius:7px}
+.fn b{text-align:right;font-variant-numeric:tabular-nums}
+.conv{margin-top:10px;font-size:12.5px;color:var(--ink2)}
+.conv b{color:var(--navy)}
+.rlist{display:grid;gap:6px;max-height:300px;overflow:auto;margin-right:-6px;padding-right:6px}
+.ritem{border:1px solid rgba(11,31,58,.08);border-radius:14px;padding:9px 11px;background:#fbfcfe}
+.ritem summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:13px;font-weight:650;gap:8px}
+.ritem summary::-webkit-details-marker{display:none}
+.ritem summary small{font-weight:500;color:var(--ink3);margin-left:6px}
+.cnt{min-width:30px;text-align:center;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--l) 18%,#fff);color:#1B7A35}
+.cnt.am{background:color-mix(in srgb,var(--v) 18%,#fff);color:#9A5A00}
+.cnt.rd{background:#FFE8E6;color:#C4271B}
+.names{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.names button{border:0;background:#eef1f6;border-radius:99px;padding:4px 9px;font-size:11.5px;cursor:pointer;color:var(--navy);font-weight:550}
+.hb{display:grid;gap:7px}
+.hb div{display:grid;grid-template-columns:52px 1fr 92px;gap:10px;align-items:center;font-size:12.5px}
+.hb .bar{height:9px;background:#eef1f6}
+.hb .bar i.v{background:color-mix(in srgb,var(--v) 75%,#fff)}
+.hb em{font-style:normal;text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12px}
+.ie{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ie .col{background:#f6f8fb;border-radius:16px;padding:12px}
+.ie .col b{font-size:13px;color:var(--navy)}
+.ie .col .r{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:8px}
+.ie .col .bar{height:8px;margin-top:4px;background:#e6eaf1}
+.trend{width:100%;height:170px;display:block}
+.trend text{font-size:10px;fill:#8a94a6}
+.heat{overflow:auto;border-radius:14px;border:1px solid rgba(11,31,58,.08);max-height:520px}
+.heat table{border-collapse:separate;border-spacing:2px;font-size:10.5px}
+.heat th{position:sticky;top:0;background:#fff;z-index:2;font-weight:650;color:var(--ink2);writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 0;height:46px}
+.heat th.sm{writing-mode:horizontal-tb;transform:none;background:#f6f8fb;color:var(--navy);font-size:10px;height:auto;text-align:center}
+.heat td.nm{position:sticky;left:0;background:#fff;z-index:1;white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--navy);padding-right:8px;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.heat td.c{width:14px;height:14px;border-radius:3px;background:#eef1f6;padding:0}
+.heat td.c.X{background:var(--v)}.heat td.c.A{background:#64D2FF}.heat td.c.L{background:var(--l)}
+.heat td.c.fut{background:#f7f8fa;outline:1px dashed #e3e7ee;outline-offset:-2px}
+.hlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:10px}
+.empty{font-size:13px;color:var(--ink3);padding:10px 0}
+@media (max-width:1100px){.acard{grid-column:span 6}.acard.w8{grid-column:span 12}}
+@media (max-width:700px){.acard,.acard.w6,.acard.w8{grid-column:span 12}}
+
+#car,#analisis,#pelajar,#tugasan,#ringkasan,#heatmap{scroll-margin-top:120px}
 [hidden]{display:none!important}
 .foot{text-align:center;color:var(--ink3);font-size:12px;margin-top:28px}
 </style>
 </head>
 <body>
 <div id="bg"></div>
+<aside class="side" aria-label="Navigasi">
+  <div class="brand"><div class="bl" id="blogo">A</div><div><b>PA Dashboard</b><small>ADTEC JTM Kampus Shah Alam</small></div></div>
+  <nav class="snav">
+    <div class="lbl">Dashboard</div>
+    <button class="on" data-go="ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Ringkasan</span></button>
+    <button data-go="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Analisis</span></button>
+    <button data-go="pelajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.3.2 3.9 1.8 4.4 4.4"/></svg><span>Pelajar</span></button>
+    <button data-go="tugasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Tugasan</span></button>
+    <div class="lbl">Pelajar</div>
+    <button data-v="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Kemaskini</span></button>
+  </nav>
+  <div class="side-foot">CAAM Approved Maintenance Training Organisation<br><b>ATO/2013/06</b></div>
+</aside>
 <div class="wrap">
   <header class="appcard">
     <div class="logo" id="logo"><div class="mono">A</div></div>
@@ -292,12 +444,14 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
       <h1 id="title">&nbsp;</h1>
       <div class="sub" id="sub">&nbsp;</div>
     </div>
+    <div class="hd-right"><span class="chip2" id="updAt"></span><span class="ato">CAAM · ATO/2013/06</span></div>
     <nav class="seg" role="tablist">
       <button class="on" data-v="dash" role="tab">Dashboard</button>
       <button data-v="upd" role="tab">Kemaskini Status</button>
     </nav>
   </header>
 
+  <div class="ticker" aria-label="Kemaskini terkini"><div class="tk-track" id="tk"></div></div>
   <div id="loading" class="loading"><div class="spin"></div><div>Memuatkan data…</div></div>
 
   <main id="view-dash" hidden>
@@ -309,6 +463,20 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
     </section>
     <div class="carousel" id="car" tabindex="0" aria-label="Pilih batch"><div class="stage" id="stage"></div></div>
     <div class="nav"><button class="navbtn" id="prev" aria-label="Sebelum">‹</button><div class="dots" id="dots"></div><button class="navbtn" id="next" aria-label="Seterusnya">›</button></div>
+    <section class="banner" id="ringkasan">
+      <div class="bn-info">
+        <div class="bn-eye" id="bnEye">Practical Validation &amp; Assessment</div>
+        <h2 id="bnTitle">&nbsp;</h2>
+        <p class="bn-sub" id="bnSub">&nbsp;</p>
+        <div class="bn-stats" id="bnStats"></div>
+      </div>
+      <div class="eng" id="eng"><div class="eng-hint">Seret untuk putar · ketik untuk leraikan</div>
+        <div class="eng-ui"><button id="engX" type="button">Leraikan modul</button>
+          <span class="eng-leg"><span><i style="background:#3a4558"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#dfe7f1"></i>Assessment</span></span></div>
+      </div>
+    </section>
+    <div class="sech" id="analisis"><div><h3>Analisis batch</h3><p id="anaSub">&nbsp;</p></div></div>
+    <section class="ana" id="ana"></section>
     <section class="panel" id="panel"></section>
     <div class="foot" id="foot"></div>
   </main>
@@ -329,6 +497,7 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 <div class="toast" id="toast"></div>
 
 <script src="config.js?v=3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ================= Tema & data asas ================= */
 const THEMES=[
@@ -378,6 +547,218 @@ function bstat(b){
 const shortName=n=>{const w=String(n).replace(/\s+(BIN|BINTI|A\/L|A\/P|BT|B)\b.*$/i,'').trim().split(/\s+/);return w.slice(0,2).join(' ')};
 const initials=n=>shortName(n).split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 function themeOf(b){return THEMES[((Number(b.theme)||0)%THEMES.length+THEMES.length)%THEMES.length]}
+
+
+/* ================= Semester & analisis ================= */
+const semOf=b=>{const m=String((b&&b.sem)||'').match(/\d+/);return m?+m[0]:99};
+const maxSem=()=>Math.max(...S.data.tasks.map(t=>t.sem));
+function analyse(b){
+  const s=bstat(b.id),T=S.data.tasks,cur=semOf(b),mx=maxSem();
+  const dueT=T.filter(t=>t.sem<Math.min(cur,mx+1)), openT=T.filter(t=>t.sem<=Math.min(cur,mx));
+  const stud=s.L.map(x=>{const r=S.data.rec[x.id]||{};const dA=dueT.filter(t=>hasA(r[t.code])).length,dV=dueT.filter(t=>hasV(r[t.code])).length;
+    const p=dueT.length?dA/dueT.length:null;const st=p===null?'ok':p>=.8?'ok':p>=.5?'risk':'behind';
+    const last=(S.data.last||{})[x.id];const idle=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+    return{s:x,dA,dV,p,st,last,idle,...st_(x.id)}});
+  const ready={};openT.forEach(t=>{const L=s.L.filter(x=>{const v=(S.data.rec[x.id]||{})[t.code];return hasV(v)&&!hasA(v)});if(L.length)ready[t.code]={t,L}});
+  let n0=0,nv=0,na=0;s.L.forEach(x=>{const r=S.data.rec[x.id]||{};openT.forEach(t=>{const v=r[t.code];if(hasA(v))na++;if(hasV(v))nv++;if(!hasV(v)&&!hasA(v))n0++})});
+  const cells=Math.max(1,s.n*openT.length);
+  const bott=openT.map(t=>({t,a:s.task[t.code].a/Math.max(1,s.n),v:s.task[t.code].v/Math.max(1,s.n)})).sort((x,y)=>(x.a-y.a)||(x.v-y.v)).slice(0,8);
+  const ie={I:{v:0,a:0,c:0},E:{v:0,a:0,c:0}};openT.forEach(t=>{const k=ie[t.type];k.c+=s.n;k.v+=s.task[t.code].v;k.a+=s.task[t.code].a});
+  return{s,cur,dueT,openT,stud,ready,funnel:{cells,n0,nv,na},bott,ie};
+}
+const st_=id=>st(id);
+
+/* ================= Ticker ================= */
+function renderTicker(){
+  const R=(S.data.recent||[]).slice(0,14),B=S.data.batches;
+  const lab=x=>x==='L'?'Validation + Assessment':x==='A'?'Assessment':x==='X'?'Validation':'dikosongkan';
+  const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?m+' min lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
+  let items=R.map(r=>{const b=B.find(z=>z.id===r.b);return `<b>${esc(shortName(r.name))}</b> ${esc(r.code)} · <em>${lab(r.to)}</em> · ${esc(b?b.name:r.b)} · ${ago(r.t)}`});
+  if(items.length<4)items=items.concat(B.map(b=>{const x=bstat(b.id);return `<b>${esc(b.name)}</b> · ${esc(b.sem||'')} · Validation <em>${pct(x.vp)}</em> · Assessment <em>${pct(x.ap)}</em>`}));
+  const html=items.map(i=>`<span>${i}</span>`).join('');
+  $('#tk').innerHTML=html+html;
+}
+
+/* ================= Banner ================= */
+function renderBanner(b,A){
+  const s=A.s,ok=A.stud.filter(x=>x.st==='ok').length,rd=Object.values(A.ready).reduce((n,r)=>n+r.L.length,0);
+  $('#bnEye').textContent='Practical Validation & Assessment · '+(b.sem||'');
+  $('#bnTitle').textContent=b.name;
+  $('#bnSub').textContent='Batch '+b.id+' · '+s.n+' pelajar · '+S.data.tasks.length+' tugasan practical (CAAM Part-66). Setiap bilah kipas mewakili satu tugasan.';
+  const it=[[s.n,'Pelajar'],[pct(s.vp),'Validation · semua tugasan'],[pct(s.ap),'Assessment · semua tugasan'],[A.dueT.length?ok+'/'+s.n:'—','Ikut jadual'],[rd,'Sedia dinilai'],[A.openT.length,'Tugasan dibuka']];
+  $('#bnStats').innerHTML=it.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  const T=S.data.tasks,n=Math.max(1,s.n);
+  ENG.state=code=>({v:s.task[code].v/n,a:s.task[code].a/n});
+  ENG.label=sem=>{const x=s.sem[sem];if(!x)return'';const c=Math.max(1,x.c*n);return `<b>Sem ${sem}</b> · ${x.c} tugasan<br>V ${pct(x.v/c)} · A ${pct(x.a/c)}`};
+  if(ENG.main)ENG.main.refresh();else initEngine();
+}
+
+/* ================= Enjin turbofan 3D (Three.js) ================= */
+const ENG={};
+function initEngine(){
+  const host=$('#eng');
+  if(!window.THREE){host.insertAdjacentHTML('beforeend','<div class="eng-fallback">Model 3D tidak dapat dimuat.</div>');return}
+  try{ENG.main=makeEngine(host,()=>ENG.state,sem=>ENG.label(sem))}catch(e){console.error(e)}
+  $('#engX').onclick=()=>ENG.main&&ENG.main.toggle();
+}
+function makeEngine(host,getState,getLabel){
+  const T3=THREE,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new T3.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  renderer.outputEncoding=T3.sRGBEncoding;renderer.toneMapping=T3.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
+  host.prepend(renderer.domElement);
+  const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,100);
+  cam.position.set(4.2,1.5,5.4);cam.lookAt(0,-.1,-.5);
+  // persekitaran pantulan ringkas
+  const pm=new T3.PMREMGenerator(renderer),es=new T3.Scene();
+  const sky=new T3.Mesh(new T3.SphereGeometry(10,32,16),new T3.MeshBasicMaterial({side:T3.BackSide,vertexColors:true}));
+  {const g=sky.geometry,c=[],p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i)/10;const k=Math.max(0,y);c.push(.25+.75*k,.32+.68*k,.45+.55*k)}g.setAttribute('color',new T3.Float32BufferAttribute(c,3))}
+  es.add(sky);const lb=new T3.Mesh(new T3.PlaneGeometry(6,2),new T3.MeshBasicMaterial({color:0xffffff}));lb.position.set(0,6,2);lb.lookAt(0,0,0);es.add(lb);
+  scene.environment=pm.fromScene(es,.04).texture;
+  scene.add(new T3.HemisphereLight(0xdfe9ff,0x0b1424,.55));
+  const key=new T3.DirectionalLight(0xffffff,1.5);key.position.set(4,6,5);scene.add(key);
+  const rim=new T3.DirectionalLight(0xC8A24A,1.1);rim.position.set(-5,2,-5);scene.add(rim);
+  // badan enjin (paksi Y = hadapan, dipusing ke +Z)
+  const yaw=new T3.Group(),root=new T3.Group();yaw.add(root);root.rotation.x=Math.PI/2;scene.add(yaw);yaw.rotation.y=-.75;yaw.position.y=-.1;
+  const metal=(c,m=.9,r=.28)=>new T3.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:.8});
+  const L=(pts,mat,seg=72)=>new T3.Mesh(new T3.LatheGeometry(pts.map(p=>new T3.Vector2(p[0],p[1])),seg),mat);
+  const nacMat=new T3.MeshPhysicalMaterial({color:0x9fb0c8,metalness:.7,roughness:.25,transparent:true,opacity:.2,side:T3.DoubleSide,clearcoat:.6,depthWrite:false,envMapIntensity:.6});
+  const nacelle=L([[1.12,1.15],[1.22,1.05],[1.25,.7],[1.22,-.1],[1.08,-1.1],[.92,-1.7],[.88,-1.72],[1.0,-1.1],[1.12,-.1],[1.13,.7],[1.08,1.12]],nacMat);
+  const lip=new T3.Mesh(new T3.TorusGeometry(1.13,.045,16,96),metal(0xe9eef5,.95,.12));lip.rotation.x=Math.PI/2;lip.position.y=1.14;
+  const nacG=new T3.Group();nacG.add(nacelle,lip);root.add(nacG);
+  const core=L([[.42,.75],[.5,.2],[.5,-1.2],[.38,-1.9],[.18,-2.25],[0,-2.3]],metal(0x8792a6,.85,.38));root.add(core);
+  const spinner=L([[0,.7],[.1,.63],[.2,.48],[.28,.26],[.3,.08],[.3,0]],metal(0xdde4ee,1,.1));
+  const swirl=new T3.Mesh(new T3.CylinderGeometry(.302,.302,.012,40,1,true),new T3.MeshStandardMaterial({color:0xC8A24A,metalness:.6,roughness:.3}));swirl.position.y=.08;
+  // peringkat = semester
+  const sems=[...new Set(S.data.tasks.map(t=>t.sem))].sort((a,b)=>a-b);
+  const stages=[],blades=[];
+  sems.forEach((sem,i)=>{
+    const T=S.data.tasks.filter(t=>t.sem===sem),g=new T3.Group(),spin=new T3.Group();g.add(spin);
+    const R0=i===0?1.06:Math.max(.42,.9-i*.11),hub=i===0?.3:.42,y=i===0?.92:.55-i*.42;
+    g.position.y=y;g.userData={y,i,sem,R:R0};
+    const disc=new T3.Mesh(new T3.CylinderGeometry(hub,hub,.1,48),metal(0x9aa6b8,.9,.3));spin.add(disc);
+    const n=Math.max(T.length,1),len=R0-hub-.02,w=Math.min(.34,(2*Math.PI*(hub+len*.55)/n)*(i===0?1.25:.95));
+    T.forEach((t,k)=>{
+      const piv=new T3.Group();piv.rotation.y=k/n*Math.PI*2;
+      const geo=new T3.BoxGeometry(len,.018,w,1,1,1);geo.translate(hub+len/2,0,0);
+      const mat=new T3.MeshStandardMaterial({color:0x3a4558,metalness:.4,roughness:.55,envMapIntensity:.7});
+      const m=new T3.Mesh(geo,mat);m.rotation.x=i===0?.62:.5;m.userData.code=t.code;piv.add(m);spin.add(piv);blades.push(m);
+    });
+    if(i===0)spin.add(spinner,swirl);
+    root.add(g);stages.push({g,spin});
+  });
+  // label
+  const labs=stages.map((st,i)=>{const d=document.createElement('div');d.className='eng-lab'+(i%2?' dn':'');host.appendChild(d);return d});
+  // warna
+  const cDark=new T3.Color(0x3a4558),cAmb=new T3.Color(0xFF9F0A),cTi=new T3.Color(0xdfe7f1),tmp=new T3.Color();
+  function refresh(){
+    const f=getState();if(!f)return;
+    blades.forEach(m=>{const x=f(m.userData.code)||{v:0,a:0};tmp.copy(cDark).lerp(cAmb,Math.min(1,x.v*1.0)).lerp(cTi,x.a);
+      m.material.color.copy(tmp);m.material.metalness=.4+.55*x.a;m.material.roughness=.55-.38*x.a;m.material.envMapIntensity=.25+.75*Math.max(x.a,x.v*.6);
+      m.material.emissive=m.material.emissive||new T3.Color();m.material.emissive.copy(cAmb).multiplyScalar(.18*Math.max(0,x.v-x.a))});
+    stages.forEach((st,i)=>labs[i].innerHTML=`<div>${getLabel(st.g.userData.sem)}</div>`);
+  }
+  // interaksi
+  let exploded=0,ex=0,drag=null,vy=0,w=0,h=0,visible=true,raf=0,t0=performance.now();
+  const toggle=()=>{exploded=exploded?0:1;host.classList.toggle('exp',!!exploded);$('#engX')&&host.id==='eng'&&($('#engX').textContent=exploded?'Pasang semula':'Leraikan modul');kick()};
+  host.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ry:yaw.rotation.y,rx:yaw.rotation.x,m:0};host.style.cursor='grabbing'});
+  const onMove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;
+    yaw.rotation.y=drag.ry+dx*.008;yaw.rotation.x=Math.max(-.5,Math.min(.5,drag.rx+dy*.004));kick()};
+  addEventListener('pointermove',onMove);
+  const onUp=()=>{if(!drag)return;const m=drag.m;drag=null;host.style.cursor='';if(!m)toggle()};
+  addEventListener('pointerup',onUp);
+  function size(){const r=host.getBoundingClientRect();w=r.width;h=r.height;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick()}
+  const ro=new ResizeObserver(size);ro.observe(host);
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()});io.observe(host);
+  const v3=new T3.Vector3();
+  function frame(now){
+    raf=0;const dt=Math.min(50,now-t0)/1000;t0=now;
+    ex+=(exploded-ex)*Math.min(1,dt*4);
+    stages.forEach((st,i)=>{const u=st.g.userData;st.g.position.y=u.y+ex*(1.1-i*.78);if(!reduce)st.spin.rotation.y+=dt*(i===0?.9:1.6+i*.3)*(1-ex*.6)});
+    nacG.position.y=ex*2.6;nacG.scale.setScalar(1+ex*.15);nacMat.opacity=.2*(1-ex*.9);lip.visible=ex<.9;core.position.y=-ex*1.6;
+    {const k=1+ex*.42;cam.position.set(4.2*k,1.5*k+ex*.3,5.4*k);cam.lookAt(0,-.1,-.5)}
+    core.visible=ex<.35;
+    if(!drag&&!reduce&&!exploded)yaw.rotation.y+=dt*.12;
+    if(exploded&&!drag){let tgt=-1.32,cur=yaw.rotation.y;const d=((tgt-cur+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;yaw.rotation.y+=d*Math.min(1,dt*3);yaw.rotation.x+=(0-yaw.rotation.x)*Math.min(1,dt*3)}
+    renderer.render(scene,cam);
+    if(ex>.05)stages.forEach((st,i)=>{st.g.getWorldPosition(v3);v3.x+=0;v3.project(cam);const R=st.g.userData.R;
+      labs[i].style.left=((v3.x*.5+.5)*w)+'px';labs[i].style.top=((-v3.y*.5+.5)*h+(i%2?1:-1)*(R*h*.13+14))+'px'});
+    if(visible&&!document.hidden&&(!reduce||Math.abs(exploded-ex)>.002||drag))raf=requestAnimationFrame(frame);
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+  document.addEventListener('visibilitychange',kick);
+  refresh();size();
+  return{refresh:()=>{refresh();kick()},toggle,destroy(){cancelAnimationFrame(raf);raf=-1;ro.disconnect();io.disconnect();removeEventListener('pointermove',onMove);removeEventListener('pointerup',onUp);document.removeEventListener('visibilitychange',kick);renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss();host.innerHTML=''}};
+}
+
+/* ================= Kad analisis ================= */
+function renderAnalysis(b,A){
+  const s=A.s,n=Math.max(1,s.n);
+  $('#anaSub').textContent=`${b.name} · ${b.sem||''} · tugasan matang = semester sebelum semester semasa (${A.dueT.length} tugasan)`;
+  const grp={ok:[],risk:[],behind:[]};A.stud.forEach(x=>grp[x.st].push(x));
+  const nm=L=>L.length?`<div class="names">${L.slice(0,24).map(x=>`<button data-sid="${esc(x.s.id)}">${esc(shortName(x.s.name))}</button>`).join('')}${L.length>24?`<span class="ahint">+${L.length-24} lagi</span>`:''}</div>`:'';
+  const c1=`<div class="acard"><h5><span class="ic">🎯</span>Status ikut jadual</h5><div class="ahint">Assessment selesai bagi tugasan semester lepas</div>
+    ${A.dueT.length?`<div class="big">${Math.round(grp.ok.length/n*100)}%<span style="font-size:14px;color:var(--ink3);font-weight:600;letter-spacing:0"> ikut jadual</span></div>
+    <div class="stack"><i style="width:${grp.ok.length/n*100}%;background:var(--l)"></i><i style="width:${grp.risk.length/n*100}%;background:var(--v)"></i><i style="width:${grp.behind.length/n*100}%;background:#FF453A"></i></div>
+    <div class="kv"><div><span><i class="dot" style="background:var(--l)"></i>Ikut jadual (≥80%)</span><b>${grp.ok.length}</b></div><div><span><i class="dot" style="background:var(--v)"></i>Perlu perhatian (50–79%)</span><b>${grp.risk.length}</b></div><div><span><i class="dot" style="background:#FF453A"></i>Ketinggalan (&lt;50%)</span><b>${grp.behind.length}</b></div></div>
+    ${grp.behind.length?`<div class="ahint" style="margin:10px 0 0">Ketinggalan:</div>${nm(grp.behind)}`:''}`
+    :`<div class="empty">Batch ini di semester pertama, jadi belum ada tugasan matang untuk dinilai.</div>`}</div>`;
+  const F=A.funnel,fw=x=>pct(x/F.cells);
+  const c2=`<div class="acard"><h5><span class="ic">🔻</span>Corong Validation → Assessment</h5><div class="ahint">Semua tugasan yang telah dibuka (Sem 1–${Math.min(A.cur,maxSem())}) × pelajar</div>
+    <div class="funnel">
+     <div class="fn"><span>Jumlah</span><div class="bar"><i style="width:100%;background:#c9d2e0"></i></div><b>${F.cells}</b></div>
+     <div class="fn"><span>Validation</span><div class="bar"><i style="width:${fw(F.nv)};background:var(--v)"></i></div><b>${fw(F.nv)}</b></div>
+     <div class="fn"><span>Assessment</span><div class="bar"><i style="width:${fw(F.na)};background:var(--l)"></i></div><b>${fw(F.na)}</b></div>
+     <div class="fn"><span>Belum mula</span><div class="bar"><i style="width:${fw(F.n0)};background:#FF9F9A"></i></div><b>${fw(F.n0)}</b></div>
+    </div><div class="conv">Kadar penukaran Validation → Assessment: <b>${F.nv?Math.round(F.na/F.nv*100):0}%</b></div></div>`;
+  const RL=Object.values(A.ready).sort((x,y)=>y.L.length-x.L.length);
+  const c3=`<div class="acard"><h5><span class="ic">✅</span>Sedia untuk assessment</h5><div class="ahint">Sudah validation, belum assessment — senarai untuk sesi penilaian seterusnya</div>
+    ${RL.length?`<div class="rlist">${RL.map(r=>`<details class="ritem"><summary><span>${esc(r.t.code)}<small>${r.t.type==='I'?'Internal':'External'} · Sem ${r.t.sem}</small></span><span class="cnt am">${r.L.length}</span></summary>${nm(r.L.map(x=>({s:x})))}</details>`).join('')}</div>`:`<div class="empty">Tiada pelajar menunggu assessment.</div>`}</div>`;
+  const c4=`<div class="acard"><h5><span class="ic">🚧</span>Tugasan tersekat</h5><div class="ahint">Kadar assessment terendah antara tugasan yang dibuka</div>
+    <div class="hb">${A.bott.map(x=>`<div><b>${esc(x.t.code)}</b><div class="bar"><i class="v" style="width:${pct(x.v)}"></i><i class="l" style="width:${pct(x.a)}"></i></div><em>A ${pct(x.a)} · V ${pct(x.v)}</em></div>`).join('')||'<div class="empty">Tiada data.</div>'}</div></div>`;
+  const ie=k=>{const x=A.ie[k],c=Math.max(1,x.c);return `<div class="col"><b>${k==='I'?'Internal':'External'}</b>
+    <div class="r"><span>Validation</span><span>${pct(x.v/c)}</span></div><div class="bar"><i class="v" style="width:${pct(x.v/c)}"></i></div>
+    <div class="r"><span>Assessment</span><span>${pct(x.a/c)}</span></div><div class="bar"><i class="l" style="width:${pct(x.a/c)}"></i></div></div>`};
+  const c5=`<div class="acard"><h5><span class="ic">⚖️</span>Internal lawan External</h5><div class="ahint">Kadar selesai bagi tugasan yang dibuka</div><div class="ie">${ie('I')}${ie('E')}</div></div>`;
+  // trend
+  const W=(S.data.weekly||{})[b.id]||{},weeks=[];const now=new Date();const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+  for(let i=11;i>=0;i--){const d=new Date(mon);d.setDate(d.getDate()-i*7);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');weeks.push({k,d,v:(W[k]||[0,0])[0],a:(W[k]||[0,0])[1]})}
+  const mxw=Math.max(1,...weeks.map(x=>Math.max(x.v,x.a))),tot=weeks.reduce((n,x)=>n+x.v+x.a,0);
+  const svg=`<svg class="trend" viewBox="0 0 600 170" preserveAspectRatio="none">${weeks.map((x,i)=>{const bw=600/12,X=i*bw+8,hv=x.v/mxw*120,ha=x.a/mxw*120;
+    return `<rect x="${X}" y="${140-hv}" width="${bw/2-8}" height="${hv}" rx="3" fill="#FF9F0A"/><rect x="${X+bw/2-6}" y="${140-ha}" width="${bw/2-8}" height="${ha}" rx="3" fill="#30D158"/><text x="${X+bw/2-6}" y="160" text-anchor="middle">${x.d.getDate()}/${x.d.getMonth()+1}</text>`}).join('')}<line x1="0" y1="140.5" x2="600" y2="140.5" stroke="#e3e7ee"/></svg>`;
+  const c6=`<div class="acard w8"><h5><span class="ic">📈</span>Aliran mingguan (12 minggu)</h5><div class="ahint">Bilangan tugasan baharu ditanda Validation (oren) dan Assessment (hijau) melalui sistem</div>
+    ${tot?svg:`<div class="empty">Belum ada kemaskini melalui sistem untuk batch ini. Aliran akan terbina apabila pelajar mula menanda status.</div>`}</div>`;
+  const idle=A.stud.filter(x=>x.st!=='ok'||(x.idle!==null&&x.idle>30)).sort((x,y)=>(x.p??1)-(y.p??1)).slice(0,12);
+  const c7=`<div class="acard"><h5><span class="ic">⚠️</span>Bendera risiko</h5><div class="ahint">Ketinggalan jadual atau tiada kemaskini &gt;30 hari</div>
+    ${idle.length?`<div class="rlist">${idle.map(x=>`<details class="ritem"><summary><span>${esc(shortName(x.s.name))}<small>${x.p===null?'':pct(x.p)+' tugasan matang'}${x.idle!==null&&x.idle>30?' · '+x.idle+' hari tiada kemaskini':''}</small></span><span class="cnt ${x.st==='behind'?'rd':'am'}">${x.st==='behind'?'!':'•'}</span></summary>${nm([x])}</details>`).join('')}</div>`:`<div class="empty">Tiada pelajar berisiko. 👍</div>`}</div>`;
+  // heatmap
+  const cols=A.openT.length?A.openT:S.data.tasks.filter(t=>t.sem===Math.min(...S.data.tasks.map(t=>t.sem)));
+  const bySem={};cols.forEach(t=>(bySem[t.sem]=bySem[t.sem]||[]).push(t));
+  const rows=s.ranked;
+  const heat=`<div class="acard w12" id="heatmap"><h5><span class="ic">🟩</span>Peta haba pelajar × tugasan</h5><div class="ahint">Disusun ikut kedudukan assessment. Ketik nama untuk profil.</div>
+    <div class="heat"><table><thead><tr><th class="sm"></th>${Object.keys(bySem).map(k=>`<th class="sm" colspan="${bySem[k].length}">Sem ${k}</th>`).join('')}</tr>
+    <tr><th class="sm">Pelajar</th>${cols.map(t=>`<th title="${esc(t.code)}">${esc(t.code)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>{const rec=S.data.rec[r.s.id]||{};return `<tr><td class="nm" data-sid="${esc(r.s.id)}">${esc(shortName(r.s.name))}</td>${cols.map(t=>`<td class="c ${rec[t.code]||''}" title="${esc(r.s.name)} · ${esc(t.code)}"></td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+    <div class="hlegend"><span><i class="dot" style="background:#eef1f6"></i>Belum</span><span><i class="dot" style="background:var(--v)"></i>Validation</span><span><i class="dot" style="background:#64D2FF"></i>Assessment</span><span><i class="dot" style="background:var(--l)"></i>Kedua-dua</span></div></div>`;
+  $('#ana').innerHTML=c1+c2+c3+c4+c5+c7+c6+heat;
+  $('#ana').querySelectorAll('[data-sid]').forEach(e=>e.onclick=ev=>{ev.preventDefault();openInd(e.dataset.sid)});
+  tiltCards();
+}
+function tiltCards(){
+  if(matchMedia('(hover:none),(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.acard:not(.w12)').forEach(c=>{if(c._t)return;c._t=1;
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateZ(0)`});
+    c.addEventListener('pointerleave',()=>c.style.transform='')})
+}
+
+/* ================= Navigasi sisi ================= */
+document.querySelectorAll('.snav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.snav button').forEach(x=>x.classList.toggle('on',x===btn));
+  if(btn.dataset.v==='upd'){showView('upd');return}
+  if($('#view-dash').hidden)showView('dash');
+  const id=btn.dataset.go,el=id==='ringkasan'?$('#car'):document.getElementById(id);
+  setTimeout(()=>el&&el.scrollIntoView({behavior:'smooth',block:'start'}),60);
+});
 
 /* ================= Pelekat (canvas) ================= */
 const stkCache={};
@@ -611,21 +992,14 @@ function personBtn(r,k){
 }
 function renderPanel(){
   const b=S.data.batches[S.idx]; if(!b){$('#panel').innerHTML='<p>Tiada batch.</p>';return}
+  const AN=analyse(b);renderBanner(b,AN);renderAnalysis(b,AN);
   const s=bstat(b.id), T=S.data.tasks;
   const top=s.ranked.slice(0,5), bot=s.ranked.slice().reverse().slice(0,5);
   const sems=Object.keys(s.sem).map(Number).sort((a,b)=>a-b);
   const showT=T.filter(t=>S.filt==='all'||t.type===S.filt||(S.filt.startsWith('s')&&t.sem===+S.filt.slice(1)));
   $('#panel').innerHTML=`
   <div class="fade">
-  <div class="p-head"><div><div class="muted" style="font-weight:600">Batch ${esc(b.id)}${b.sem?' · '+esc(b.sem):''}</div><h3>${esc(b.name)}</h3></div>
-    <span class="chip">${s.n} pelajar · ${T.length} tugasan</span></div>
-  <div class="kpis">
-    <div class="kpi"><b>${s.n}</b><span>Pelajar</span></div>
-    <div class="kpi"><b>${pct(s.vp)}</b><span>Validation selesai</span><div class="mini"><i style="width:${pct(s.vp)};background:#FFD60A"></i></div></div>
-    <div class="kpi"><b>${pct(s.ap)}</b><span>Assessment selesai</span><div class="mini"><i style="width:${pct(s.ap)};background:#30D158"></i></div></div>
-    <div class="kpi"><b>${s.half}</b><span>Pelajar Assessment ≥ 50%</span></div>
-  </div>
-  ${s.n?`<h4 class="sec">Prestasi Practical Assessment</h4>
+  ${s.n?`<h4 class="sec" style="margin-top:0">Prestasi Practical Assessment</h4>
   <div class="ranks">
     <div class="rank"><div class="rank-h"><b>Top 5</b><span class="tag up">▲ TERTINGGI</span></div><div class="people">${top.map((r,k)=>personBtn(r,k+1)).join('')}</div></div>
     <div class="rank"><div class="rank-h"><b>Bottom 5</b><span class="tag down">▼ PERLU DIBANTU</span></div><div class="people">${bot.map((r,k)=>personBtn(r,s.n-k)).join('')}</div></div>
@@ -634,11 +1008,11 @@ function renderPanel(){
   <div class="sems">${sems.map(n=>{const x=s.sem[n],c=Math.max(1,x.c*s.n);return `<div class="sem-row"><div class="n">Sem ${n}<small>${x.c} tugasan</small></div>
     <div class="bar"><i class="v" style="width:${pct(x.v/c)}"></i><i class="l" style="width:${pct(x.a/c)}"></i></div><div class="p">V ${pct(x.v/c)} · A ${pct(x.a/c)}</div></div>`}).join('')}</div>
   <div class="legend"><span><i style="background:rgba(255,214,10,.7)"></i>Validation (X)</span><span><i style="background:#30D158"></i>Assessment (L)</span></div>
-  <h4 class="sec">Tugasan</h4>
+  <h4 class="sec" id="tugasan">Tugasan</h4>
   <div class="filters" id="tf">${[['all','Semua'],['I','Internal'],['E','External'],...sems.map(n=>['s'+n,'Sem '+n])].map(([k,l])=>`<button class="fbtn${S.filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
   <div class="tasks">${showT.map(t=>{const x=s.task[t.code],n=Math.max(1,s.n);return `<div class="task" title="${esc(t.desc)}"><div class="t1">${esc(t.code)}<span class="typ ${t.type}">${t.type==='I'?'INT':'EXT'}</span></div>
      <div class="bar"><i class="v" style="width:${pct(x.v/n)}"></i><i class="l" style="width:${pct(x.a/n)}"></i></div><div class="t2">V ${x.v} · A ${x.a} / ${s.n}</div></div>`}).join('')}</div>
-  <h4 class="sec">Senarai pelajar</h4>
+  <h4 class="sec" id="pelajar">Senarai pelajar</h4>
   <div class="listtools"><input class="search" id="q" placeholder="Cari nama pelajar" value="${esc(S.q)}">
    <select class="sel" id="sort"><option value="a"${S.sort==='a'?' selected':''}>Assessment tertinggi</option><option value="lo"${S.sort==='lo'?' selected':''}>Assessment terendah</option><option value="n"${S.sort==='n'?' selected':''}>Ikut no.</option></select></div>
   <div class="srows" id="srows"></div>
@@ -669,7 +1043,7 @@ function openInd(id){
   $('#sheet').classList.add('open');$('#sheetBg').classList.add('open');document.body.style.overflow='hidden';
   ensurePhotos([id]);
 }
-function closeInd(){$('#sheet').classList.remove('open');$('#sheetBg').classList.remove('open');document.body.style.overflow=''}
+function closeInd(){if(ENG.ind){ENG.ind.destroy();ENG.ind=null}$('#sheet').classList.remove('open');$('#sheetBg').classList.remove('open');document.body.style.overflow=''}
 function drawInd(){
   const s=stu(S.cur),x=st(s.id),b=S.data.batches.find(z=>z.id===s.b)||{name:s.b},r=S.data.rec[s.id]||{},t=themeOf(b);
   const rank=bstat(s.b).ranked.findIndex(z=>z.s.id===s.id)+1;
@@ -684,11 +1058,16 @@ function drawInd(){
      <div class="rg">${ring(x.vp,64,8,'#FF9F0A','#FFD60A','rgba(0,0,0,.07)','iv')}<div><b>${pct(x.vp)}</b><span>Validation · ${x.v}/${x.n}</span></div></div>
      <div class="rg">${ring(x.ap,64,8,'#30D158','#7CF29A','rgba(0,0,0,.07)','ia')}<div><b>${pct(x.ap)}</b><span>Assessment · ${x.a}/${x.n}</span></div></div>
     </div></div></div>
+  <div class="eng sm" id="engInd"><div class="eng-hint">Enjin pelajar ini · ketik untuk leraikan</div></div>
   <div class="lg2"><span><i style="background:#fff;border:1px solid #ddd"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#64D2FF"></i>Assessment</span><span><i style="background:#30D158"></i>Kedua-dua</span><span><i style="background:#0A84FF;border-radius:50%"></i>Internal</span><span><i style="background:#FF9F0A;border-radius:50%"></i>External</span></div>
   <div class="filters" id="sf" style="margin-top:12px"><button class="fbtn${!S.semF?' on':''}" data-s="0">Semua</button>${sems.map(n=>`<button class="fbtn${S.semF===n?' on':''}" data-s="${n}">Sem ${n}</button>`).join('')}</div>
   ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="tg">${groups[g].map(t=>{const v=r[t.code]||'';return `<div class="tc ${v}" title="${esc(t.desc)}"><span class="ty ${t.type}"></span><b>${esc(t.code)}</b><small>${v==='L'?'Validation + Assessment':v==='X'?'Validation':v==='A'?'Assessment':'Belum'}</small></div>`}).join('')}</div>`).join('')}
   <div style="display:flex;gap:10px;margin-top:22px"><button class="btn acc" id="goUpd" style="flex:1">Kemaskini status pelajar ini</button></div>`;
   $('#xb').onclick=closeInd;
+  if(ENG.ind){ENG.ind.destroy();ENG.ind=null}
+  if(window.THREE){const rr=S.data.rec[s.id]||{},fs=code=>{const v=rr[code];return{v:hasV(v)?1:0,a:hasA(v)?1:0}};
+    const lab=sem=>{const T=S.data.tasks.filter(t=>t.sem===sem);return `<b>Sem ${sem}</b> · ${T.length} tugasan<br>V ${T.filter(t=>hasV(rr[t.code])).length} · A ${T.filter(t=>hasA(rr[t.code])).length}`};
+    try{ENG.ind=makeEngine($('#engInd'),()=>fs,lab)}catch(e){console.error(e)}}
   $('#sf').onclick=e=>{const f=e.target.closest('[data-s]');if(f){S.semF=+f.dataset.s;drawInd()}};
   $('#goUpd').onclick=()=>{closeInd();showView('upd');S.upd={step:1,b:s.b,sid:s.id};renderUpd()};
 }
@@ -770,10 +1149,11 @@ $('#saveBtn').onclick=async()=>{
   }catch(e){toast('Ralat: '+(e.message||e))}
   finally{btn.disabled=false;btn.textContent='Simpan'}
 };
-function refreshDash(){const keep=pos;buildCarousel();pos=keep;layout();renderPanel()}
+function refreshDash(){renderTicker();const keep=pos;buildCarousel();pos=keep;layout();renderPanel()}
 
 /* ================= Navigasi ================= */
 function showView(v){
+  document.querySelectorAll('.snav button').forEach(b=>b.classList.toggle('on',v==='upd'?b.dataset.v==='upd':b.dataset.go==='ringkasan'));
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('#view-dash').hidden=v!=='dash';$('#view-upd').hidden=v!=='upd';
   if(v==='upd')renderUpd();updSaveBar();window.scrollTo({top:0,behavior:'smooth'});
@@ -788,7 +1168,9 @@ async function boot(){
   S.data.batches.sort((a,b)=>(semNo(a)-semNo(b))||recent(b.id).localeCompare(recent(a.id)));
   const c=S.data.cfg;
   $('#nick').textContent=c.nick;$('#title').textContent=c.title;$('#sub').textContent=c.subtitle+' · '+c.org;
-  if(c.logo)$('#logo').innerHTML=`<img src="${c.logo}" alt="Logo">`;
+  if(c.logo){$('#logo').innerHTML=`<img src="${c.logo}" alt="Logo">`;$('#blogo').innerHTML=`<img src="${c.logo}" alt="">`}
+  $('#updAt').textContent='Data: '+new Date(S.data.at).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  renderTicker();
   if(MODE==='demo'){$('#demoBox').hidden=false;$('#upl').onchange=demoPhotos;}
   $('#loading').hidden=true;
   buildCarousel();initDrag();
@@ -819,7 +1201,12 @@ const DEMO=(()=>{
       const skill=.25+rnd()*.75;const r={};
       T.forEach(t=>{if(t.sem>cur)return;const done=t.sem<cur?.55+skill*.45:skill*.8;const x=rnd();if(x<done*skill)r[t.code]='L';else if(x<done)r[t.code]='X'});
       rec[id]=r}});
-  const D={cfg:{title:'PRACTICAL ASSESSMENT DASHBOARD',subtitle:'Practical Validation & Practical Assessment',nick:'Ts. Zulhisham',org:'ADTEC JTM Kampus Shah Alam',logo:'',cutout:true},batches,tasks:T,students,rec,at:new Date().toISOString()};
+  const last={},weekly={},recent=[];const nowT=Date.now();
+  students.forEach(s=>{if(rnd()<.8)last[s.id]=new Date(nowT-Math.floor(rnd()*50)*864e5).toISOString()});
+  batches.forEach(b=>{const w={};const mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+    for(let i=0;i<12;i++){const d=new Date(mon);d.setDate(d.getDate()-i*7);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(rnd()<.75)w[k]=[Math.floor(rnd()*30),Math.floor(rnd()*18)]}weekly[b.id]=w});
+  for(let i=0;i<12;i++){const s=students[Math.floor(rnd()*students.length)],t=T[Math.floor(rnd()*30)];recent.push({t:new Date(nowT-i*37*6e4).toISOString(),b:s.b,name:s.name,code:t.code,to:['X','A','L'][i%3]})}
+  const D={last,weekly,recent,cfg:{title:'PRACTICAL ASSESSMENT DASHBOARD',subtitle:'Practical Validation & Practical Assessment',nick:'Ts. Zulhisham',org:'ADTEC JTM Kampus Shah Alam',logo:'',cutout:true},batches,tasks:T,students,rec,at:new Date().toISOString()};
   return{
     getData:()=>JSON.parse(JSON.stringify(D)),
     getPhotos:()=>({}),
