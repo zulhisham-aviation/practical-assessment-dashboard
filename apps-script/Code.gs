@@ -7,6 +7,7 @@
  *   2. Jalankan  importAllFromTrackingFolder() -> import semua fail "Sem N - x/yyyy Practical Assessment Tracking"
  *   3. Jalankan  linkFromChecklists()  -> isi no. matrik dari fail AMT_xxxxx_checklist.docx & pautkan gambar
  *      Jalankan  photosFromChecklists() -> ambil gambar terus dari checklist untuk pelajar yang masih tiada gambar
+ *   BATCH BAHARU: letak AMT_<batch>_checklist.docx dalam folder gambar, kemudian jalankan importNewBatches()
  *   4. Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone)
  *   PIN pengajar dipaparkan dalam Execution log selepas setup(). Tukar dengan setAdminPin('123456').
  */
@@ -80,7 +81,7 @@ function getData() {
   const batches = rows_(ss, SH.BATCH)
     .filter(b => b.BatchId && String(b.Active).toUpperCase() !== 'FALSE')
     .map((b, i) => ({
-      id: String(b.BatchId), name: b.Name || batchName_(b.BatchId), sem: b.CurrentSemester || '',
+      id: String(b.BatchId), name: b.Name || batchName_(b.BatchId), sem: b.CurrentSemester || autoSem_(b.BatchId),
       theme: b.Theme === '' ? i : Number(b.Theme), emojis: b.Emojis || EMOJI_SETS[i % EMOJI_SETS.length]
     }));
   const tasks = rows_(ss, SH.TASK).filter(t => t.Code)
@@ -177,7 +178,7 @@ function saveStatus(p) {
       code = String(code).toUpperCase();
       if (!valid[code]) return;
       const st = String(changes[code] || '').toUpperCase();
-      if (['', 'X', 'L'].indexOf(st) < 0) return;
+      if (['', 'X', 'A', 'L'].indexOf(st) < 0) return;  // X=Validation, A=Assessment, L=kedua-dua
       if (code in idx) {
         const i = idx[code], prev = vals[i][2] || '';
         if (prev === st) return;
@@ -442,6 +443,77 @@ function nameScore_(a, b) {
   if (!A.length || !B.length) return 0;
   const hit = A.filter(w => B.indexOf(w) > -1).length;
   return hit / Math.max(A.length, B.length);
+}
+
+/** BATCH BAHARU: letak "AMT_<batch>_checklist.docx" (GAMBAR | NAMA | NO. IC | NO MATRIK) dalam folder
+ *  gambar utama, kemudian jalankan fungsi ini. Batch yang belum ada pelajar akan dicipta terus dari
+ *  checklist (nama, No. KP, no. matrik & gambar). Semester dikira automatik dari tarikh intake. */
+function importNewBatches() {
+  ownerOnly_();
+  const ss = db_();
+  syncBatchesFromPhotoFolders_(ss);
+  const have = {};
+  rows_(ss, SH.STU).forEach(s => have[String(s.BatchId)] = 1);
+  const it = DriveApp.getFolderById(CONFIG.PHOTO_ROOT_ID).getFiles();
+  let added = 0;
+  while (it.hasNext()) {
+    const f = it.next();
+    const bm = /checklist/i.test(f.getName()) && /\.docx$/i.test(f.getName()) && f.getName().match(/([12]\d{4})/);
+    if (!bm || have[bm[1]]) continue;
+    const bid = bm[1];
+    try {
+      const list = checklistRows_(f);
+      if (!list.length) { Logger.log('• ' + f.getName() + ' : tiada pelajar dijumpai'); continue; }
+      ensureBatch_(ss, bid, '');
+      const st = ss.getSheetByName(SH.STU);
+      const vals = list.map((r, i) => [bid + '-' + ('0' + (i + 1)).slice(-2), bid, i + 1, r.name, r.ic, r.matric, '', true]);
+      st.getRange(st.getLastRow() + 1, 1, vals.length, 8).setValues(vals);
+      have[bid] = 1; added++;
+      Logger.log('✓ Batch baharu ' + bid + ' : ' + vals.length + ' pelajar');
+    } catch (e) { Logger.log('✗ ' + f.getName() + ' : ' + e.message); }
+  }
+  SpreadsheetApp.flush();
+  if (!added) { Logger.log('Tiada batch baharu. (Batch yang sudah ada pelajar dilangkau.)'); return; }
+  linkPhotos();
+  photosFromChecklists();
+}
+
+/** Kosongkan lajur CurrentSemester supaya semester semua batch dikira automatik dari tarikh intake. */
+function useAutoSemester() {
+  ownerOnly_();
+  const sh = db_().getSheetByName(SH.BATCH);
+  if (sh.getLastRow() > 1) sh.getRange(2, 3, sh.getLastRow() - 1, 1).clearContent();
+  Logger.log('Semester kini dikira automatik.');
+}
+
+function autoSem_(id) {
+  id = String(id);
+  if (!/^[12]\d{4}$/.test(id)) return '';
+  const start = new Date(Number(id.slice(1)), id[0] === '1' ? 0 : 6, 1), now = new Date();
+  const m = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
+  return m < 0 ? 'Belum mula' : 'Semester ' + (Math.floor(m / 6) + 1);
+}
+
+function checklistRows_(file) {
+  const parts = {};
+  Utilities.unzip(file.getBlob().setContentType('application/zip')).forEach(b => parts[b.getName()] = b);
+  const doc = parts['word/document.xml'].getDataAsString('UTF-8');
+  const dec = x => x.replace(/&amp;/g, '&').replace(/&apos;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  let nC = -1, icC = -1, mC = -1;
+  const out = [];
+  (doc.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g) || []).forEach(tr => {
+    const cells = tr.split(/<w:tc[\s>]/).slice(1).map(tc => tc.split(/<\/w:p>/).map(p =>
+      (p.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('')).join(' ')
+      .replace(/\s+/g, ' ').trim()).map(dec);
+    const n = cells.findIndex(x => /^NAMA$|^NAME$/i.test(x)), ic = cells.findIndex(x => /^NO\.?\s*(IC|K\/?P)/i.test(x)),
+          m = cells.findIndex(x => /MATRI/i.test(x));
+    if (n > -1 && m > -1) { nC = n; icC = ic; mC = m; return; }
+    if (nC < 0 || !cells[nC]) return;
+    const mt = String(cells[mC] || '').replace(/\s+/g, '');
+    if (!/^[A-Za-z0-9-]{4,20}$/.test(mt)) return;
+    out.push({ name: cells[nC], ic: icC > -1 ? cells[icC] : '', matric: mt });
+  });
+  return out;
 }
 
 /* ===================== DALAMAN ===================== */
