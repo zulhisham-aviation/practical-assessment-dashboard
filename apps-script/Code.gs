@@ -69,7 +69,7 @@ function doPost(e) {
 }
 function call_(action, args) {
   try {
-    if (!API[action]) throw new Error('Tindakan tidak dikenali: ' + action);
+    if (!API[action]) throw new Error('Unknown action: ' + action);
     return { ok: true, result: API[action].apply(null, args) };
   } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
 }
@@ -178,13 +178,13 @@ function getPhotos(ids) {
 /** Pengesahan pelajar dengan No. Kad Pengenalan. */
 function studentLogin(sid, ic) {
   const s = findStudent_(db_(), sid);
-  if (!s) return { ok: false, msg: 'Nama pelajar tidak dijumpai.' };
-  if (!icMatch_(s.IC, ic)) { Utilities.sleep(900); return { ok: false, msg: 'No. Kad Pengenalan tidak sepadan.' }; }
+  if (!s) return { ok: false, msg: 'Student name not found.' };
+  if (!icMatch_(s.IC, ic)) { Utilities.sleep(900); return { ok: false, msg: 'IC number does not match.' }; }
   return { ok: true, name: s.Name, needMatric: !s.PhotoFileId };
 }
 
 function adminLogin(pin) {
-  if (!isAdmin_(pin)) { Utilities.sleep(900); return { ok: false, msg: 'PIN pengajar salah.' }; }
+  if (!isAdmin_(pin)) { Utilities.sleep(900); return { ok: false, msg: 'Wrong instructor PIN.' }; }
   return { ok: true };
 }
 
@@ -194,10 +194,10 @@ function saveStatus(p) {
   const ss = db_();
   const sid = String(p.sid || '');
   const stu = findStudent_(ss, sid);
-  if (!stu) return { ok: false, msg: 'Pelajar tidak dijumpai.' };
+  if (!stu) return { ok: false, msg: 'Student not found.' };
   let by;
-  if (p.pin) { if (!isAdmin_(p.pin)) return { ok: false, msg: 'PIN pengajar salah.' }; by = 'Pengajar'; }
-  else { if (!icMatch_(stu.IC, p.ic)) return { ok: false, msg: 'No. Kad Pengenalan tidak sepadan.' }; by = 'Pelajar'; }
+  if (p.pin) { if (!isAdmin_(p.pin)) return { ok: false, msg: 'Wrong instructor PIN.' }; by = 'Instructor'; }
+  else { if (!icMatch_(stu.IC, p.ic)) return { ok: false, msg: 'IC number does not match.' }; by = 'Student'; }
 
   const valid = {};
   rows_(ss, SH.TASK).forEach(t => { if (t.Code) valid[String(t.Code).toUpperCase()] = 1; });
@@ -238,16 +238,16 @@ function saveStatus(p) {
 function setMyMatric(sid, ic, matric, pin) {
   const ss = db_();
   const s = findStudent_(ss, sid);
-  if (!s) return { ok: false, msg: 'Pelajar tidak dijumpai.' };
-  if (pin ? !isAdmin_(pin) : !icMatch_(s.IC, ic)) return { ok: false, msg: 'Pengesahan gagal.' };
+  if (!s) return { ok: false, msg: 'Student not found.' };
+  if (pin ? !isAdmin_(pin) : !icMatch_(s.IC, ic)) return { ok: false, msg: 'Verification failed.' };
   matric = String(matric || '').trim();
-  if (!/^[A-Za-z0-9-]{4,20}$/.test(matric)) return { ok: false, msg: 'No. matrik tidak sah.' };
+  if (!/^[A-Za-z0-9-]{4,20}$/.test(matric)) return { ok: false, msg: 'Invalid matric number.' };
   const b = rows_(ss, SH.BATCH).filter(x => String(x.BatchId) === String(s.BatchId))[0];
   const files = b && b.PhotoFolderId ? photoIndex_(b.PhotoFolderId) : {};
   const fid = files[matric.toUpperCase()] || '';
   const sh = ss.getSheetByName(SH.STU);
   sh.getRange(s._row, 6, 1, 2).setValues([[matric, fid || s.PhotoFileId]]);
-  return fid ? { ok: true, photo: true } : { ok: true, photo: false, msg: 'Matrik disimpan, tetapi gambar ' + matric + ' tiada dalam folder batch.' };
+  return fid ? { ok: true, photo: true } : { ok: true, photo: false, msg: 'Matric number saved, but no photo ' + matric + ' was found in the batch folder.' };
 }
 
 /* ===================== FUNGSI PEMILIK (jalankan dari editor) ===================== */
@@ -529,7 +529,7 @@ function autoSem_(id) {
   if (!/^[12]\d{4}$/.test(id)) return '';
   const start = new Date(Number(id.slice(1)), id[0] === '1' ? 0 : 6, 1), now = new Date();
   const m = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
-  return m < 0 ? 'Belum mula' : 'Semester ' + (Math.floor(m / 6) + 1);
+  return m < 0 ? 'Not started' : 'Semester ' + (Math.floor(m / 6) + 1);
 }
 
 function checklistRows_(file) {
@@ -557,7 +557,7 @@ function checklistRows_(file) {
 /* ===================== DALAMAN ===================== */
 function db_() {
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
-  if (!id) throw new Error('Jalankan setup() dahulu.');
+  if (!id) throw new Error('Run setup() first.');
   return SpreadsheetApp.openById(id);
 }
 function rows_(ss, name) {
