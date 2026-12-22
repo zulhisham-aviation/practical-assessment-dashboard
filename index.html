@@ -215,6 +215,16 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 .tc.X small{color:#B56A00}
 .tc.L{background:color-mix(in srgb,var(--l) 18%,#fff);border-color:color-mix(in srgb,var(--l) 50%,#fff)}
 .tc.L small{color:#1B8A3A}
+.tc.A{background:color-mix(in srgb,#64D2FF 18%,#fff);border-color:color-mix(in srgb,#64D2FF 55%,#fff)}
+.tc.A small{color:#0A6A9A}
+.tg2{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tg2 button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:650;cursor:pointer;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s,border-color .2s}
+.tg2 button i{width:16px;height:16px;border-radius:5px;border:1.5px solid currentColor;display:inline-grid;place-items:center;font-style:normal;font-size:11px;line-height:1}
+.tg2 button.onV{background:var(--v);border-color:var(--v);color:#fff}
+.tg2 button.onA{background:var(--l);border-color:var(--l);color:#fff}
+.semh .bulk{float:right;display:flex;gap:6px;text-transform:none;letter-spacing:0}
+.semh .bulk button{border:0;background:rgba(118,118,128,.14);border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:650;cursor:pointer;color:var(--ink)}
+@media (max-width:480px){.trow{grid-template-columns:1fr}.tg2{justify-content:flex-start}.tg2 button{flex:1;justify-content:center}.semh .bulk{float:none;margin-top:8px}}
 .tc .ty{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%}
 .ty.I{background:#0A84FF}.ty.E{background:#FF9F0A}
 .semh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:18px 0 8px}
@@ -318,7 +328,7 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 <div class="savebar" id="savebar"><span id="saveTxt">0 perubahan</span><button class="btn ghost" id="discard" style="background:rgba(255,255,255,.14);color:#fff">Batal</button><button class="btn" id="saveBtn">Simpan</button></div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 /* ================= Tema & data asas ================= */
 const THEMES=[
@@ -352,13 +362,15 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 
 /* ================= Statistik ================= */
 const stu=id=>S.data.students.find(s=>s.id===id);
-function st(id){const r=S.data.rec[id]||{};let v=0,a=0;for(const t of S.data.tasks){const s=r[t.code];if(s==='L'){a++;v++}else if(s==='X')v++}const n=S.data.tasks.length||1;return{v,a,n,vp:v/n,ap:a/n}}
+/* Status: X = Validation sahaja, A = Assessment sahaja, L = kedua-dua (L lama = kedua-dua) */
+const hasV=s=>s==='X'||s==='L',hasA=s=>s==='A'||s==='L',enc=(v,a)=>v&&a?'L':v?'X':a?'A':'';
+function st(id){const r=S.data.rec[id]||{};let v=0,a=0;for(const t of S.data.tasks){const s=r[t.code];if(hasV(s))v++;if(hasA(s))a++}const n=S.data.tasks.length||1;return{v,a,n,vp:v/n,ap:a/n}}
 const inBatch=b=>S.data.students.filter(s=>s.b===b).sort((x,y)=>(x.no-y.no)||x.name.localeCompare(y.name));
 function bstat(b){
   const L=inBatch(b), T=S.data.tasks, n=L.length;
   let V=0,A=0; const task={}, sem={};
   T.forEach(t=>{task[t.code]={v:0,a:0};(sem[t.sem]=sem[t.sem]||{v:0,a:0,c:0}).c++});
-  L.forEach(s=>{const r=S.data.rec[s.id]||{};T.forEach(t=>{const x=r[t.code];if(x==='L'){A++;V++;task[t.code].a++;task[t.code].v++;sem[t.sem].a++;sem[t.sem].v++}else if(x==='X'){V++;task[t.code].v++;sem[t.sem].v++}})});
+  L.forEach(s=>{const r=S.data.rec[s.id]||{};T.forEach(t=>{const x=r[t.code];if(hasV(x)){V++;task[t.code].v++;sem[t.sem].v++}if(hasA(x)){A++;task[t.code].a++;sem[t.sem].a++}})});
   const cells=Math.max(1,n*T.length);
   const ranked=L.map(s=>({s,...st(s.id)})).sort((x,y)=>(y.ap-x.ap)||(y.vp-x.vp)||x.s.name.localeCompare(y.s.name));
   return{L,n,vp:V/cells,ap:A/cells,task,sem,ranked,half:ranked.filter(r=>r.ap>=.5).length};
@@ -672,9 +684,9 @@ function drawInd(){
      <div class="rg">${ring(x.vp,64,8,'#FF9F0A','#FFD60A','rgba(0,0,0,.07)','iv')}<div><b>${pct(x.vp)}</b><span>Validation · ${x.v}/${x.n}</span></div></div>
      <div class="rg">${ring(x.ap,64,8,'#30D158','#7CF29A','rgba(0,0,0,.07)','ia')}<div><b>${pct(x.ap)}</b><span>Assessment · ${x.a}/${x.n}</span></div></div>
     </div></div></div>
-  <div class="lg2"><span><i style="background:#fff;border:1px solid #ddd"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#30D158"></i>Assessment</span><span><i style="background:#0A84FF;border-radius:50%"></i>Internal</span><span><i style="background:#FF9F0A;border-radius:50%"></i>External</span></div>
+  <div class="lg2"><span><i style="background:#fff;border:1px solid #ddd"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#64D2FF"></i>Assessment</span><span><i style="background:#30D158"></i>Kedua-dua</span><span><i style="background:#0A84FF;border-radius:50%"></i>Internal</span><span><i style="background:#FF9F0A;border-radius:50%"></i>External</span></div>
   <div class="filters" id="sf" style="margin-top:12px"><button class="fbtn${!S.semF?' on':''}" data-s="0">Semua</button>${sems.map(n=>`<button class="fbtn${S.semF===n?' on':''}" data-s="${n}">Sem ${n}</button>`).join('')}</div>
-  ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="tg">${groups[g].map(t=>{const v=r[t.code]||'';return `<div class="tc ${v}" title="${esc(t.desc)}"><span class="ty ${t.type}"></span><b>${esc(t.code)}</b><small>${v==='L'?'Assessment':v==='X'?'Validation':'Belum'}</small></div>`}).join('')}</div>`).join('')}
+  ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="tg">${groups[g].map(t=>{const v=r[t.code]||'';return `<div class="tc ${v}" title="${esc(t.desc)}"><span class="ty ${t.type}"></span><b>${esc(t.code)}</b><small>${v==='L'?'Validation + Assessment':v==='X'?'Validation':v==='A'?'Assessment':'Belum'}</small></div>`}).join('')}</div>`).join('')}
   <div style="display:flex;gap:10px;margin-top:22px"><button class="btn acc" id="goUpd" style="flex:1">Kemaskini status pelajar ini</button></div>`;
   $('#xb').onclick=closeInd;
   $('#sf').onclick=e=>{const f=e.target.closest('[data-s]');if(f){S.semF=+f.dataset.s;drawInd()}};
@@ -722,8 +734,8 @@ function renderUpd(){
   const groups={};S.data.tasks.forEach(t=>(groups[t.sem]=groups[t.sem]||[]).push(t));
   box.innerHTML=`<div class="uhead"><div class="ph" data-ph="${esc(s.id)}">${phInner(s.id,s.name)}</div><div><b>${esc(s.name)}</b><span>${esc(b.name||s.b)}${b.sem?' · '+esc(b.sem):''}${S.admin?' · Mod pengajar':''}</span></div></div>
    ${U.needMatric?`<div class="fld" style="margin-top:10px"><label>Gambar belum dipautkan — masukkan No. Matrik anda</label><div style="display:flex;gap:8px"><input class="inp" id="mat" placeholder="cth. 13225006" autocomplete="off"><button class="btn ghost" id="matGo">Pautkan</button></div></div>`:''}
-   <div class="lg2"><span><b>—</b> Belum</span><span><i style="background:var(--v)"></i>V = Validation selesai</span><span><i style="background:var(--l)"></i>A = Assessment selesai</span></div>
-   ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="trows">${groups[g].map(t=>trow(t)).join('')}</div>`).join('')}
+   <div class="lg2">Tandakan <b>&nbsp;Validation&nbsp;</b> dan/atau <b>&nbsp;Assessment&nbsp;</b> bagi setiap tugasan yang telah selesai. Kedua-duanya boleh ditanda serentak.</div>
+   ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}<span class="bulk"><button data-bulk="v" data-sem="${g}">Semua Validation</button><button data-bulk="a" data-sem="${g}">Semua Assessment</button></span></div><div class="trows">${groups[g].map(t=>trow(t)).join('')}</div>`).join('')}
    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn ghost" id="back">← Tukar pelajar</button><button class="btn ghost" id="viewMe">Lihat kemajuan</button></div>`;
   renderUpdBind();
   $('#back').onclick=()=>{if(dirty()&&!confirmDiscard())return;U.step=1;renderUpd()};
@@ -732,12 +744,16 @@ function renderUpd(){
     if(r&&r.ok&&r.photo){s.photo=true;delete S.photos[s.id];delete S.req[s.id];U.needMatric=false;renderUpd();ensurePhotos([s.id]);toast('Gambar dipautkan')}else toast((r&&r.msg)||'Gagal')};
   ensurePhotos([s.id]);updSaveBar();
 }
-function renderUpdBind(){const U=S.upd;$('#ucard').querySelectorAll('.tri').forEach(el=>el.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;const code=el.dataset.c;
-  if(bt.dataset.v)U.draft[code]=bt.dataset.v;else delete U.draft[code];
-  el.closest('.trow').outerHTML=trow(S.data.tasks.find(t=>t.code===code));renderUpdBind();updSaveBar()})}
+function setFlag(code,k,on){const U=S.upd,cur=U.draft[code]||'';let v=hasV(cur),a=hasA(cur);if(k==='v')v=on;else a=on;const x=enc(v,a);if(x)U.draft[code]=x;else delete U.draft[code]}
+function renderUpdBind(){const U=S.upd,box=$('#ucard');
+  box.querySelectorAll('.tg2').forEach(el=>el.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;const code=el.dataset.c,k=bt.dataset.k,cur=U.draft[code]||'';
+    setFlag(code,k,!(k==='v'?hasV(cur):hasA(cur)));
+    el.closest('.trow').outerHTML=trow(S.data.tasks.find(t=>t.code===code));renderUpdBind();updSaveBar()});
+  box.querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bulk,T=S.data.tasks.filter(t=>t.sem===+b.dataset.sem);
+    const all=T.every(t=>k==='v'?hasV(U.draft[t.code]):hasA(U.draft[t.code]));T.forEach(t=>setFlag(t.code,k,!all));renderUpd()})}
 function trow(t){const U=S.upd,v=U.draft[t.code]||'',o=U.orig[t.code]||'';
   return `<div class="trow${v!==o?' chg':''}"><div><b>${esc(t.code)}</b><small>${t.type==='I'?'Internal':'External'}${t.desc?' · '+esc(t.desc):''}</small></div>
-  <div class="tri" data-c="${esc(t.code)}"><button data-v="" class="${v===''?'on0':''}">—</button><button data-v="X" class="${v==='X'?'onX':''}">V</button><button data-v="L" class="${v==='L'?'onL':''}">A</button></div></div>`}
+  <div class="tg2" data-c="${esc(t.code)}"><button data-k="v" class="${hasV(v)?'onV':''}" aria-pressed="${hasV(v)}"><i>${hasV(v)?'✓':''}</i>Validation</button><button data-k="a" class="${hasA(v)?'onA':''}" aria-pressed="${hasA(v)}"><i>${hasA(v)?'✓':''}</i>Assessment</button></div></div>`}
 function changes(){const U=S.upd;if(!U||U.step!==2)return{};const c={};new Set([...Object.keys(U.orig),...Object.keys(U.draft)]).forEach(k=>{if((U.orig[k]||'')!==(U.draft[k]||''))c[k]=U.draft[k]||''});return c}
 const dirty=()=>Object.keys(changes()).length>0;
 const confirmDiscard=()=>{if(MODE==='demo')return true;try{return window.confirm('Buang perubahan yang belum disimpan?')}catch(e){return true}};
@@ -768,6 +784,8 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(b.dataset.
 /* ================= Mula ================= */
 async function boot(){
   try{S.data=await api('getData')}catch(e){$('#loading').innerHTML='<div>Gagal memuatkan data.</div><small>'+esc(e.message||e)+'</small>';return}
+  const semNo=b=>{const m=String(b.sem||'').match(/\d+/);return m?+m[0]:99},recent=id=>String(id).slice(1)+String(id)[0];
+  S.data.batches.sort((a,b)=>(semNo(a)-semNo(b))||recent(b.id).localeCompare(recent(a.id)));
   const c=S.data.cfg;
   $('#nick').textContent=c.nick;$('#title').textContent=c.title;$('#sub').textContent=c.subtitle+' · '+c.org;
   if(c.logo)$('#logo').innerHTML=`<img src="${c.logo}" alt="Logo">`;
