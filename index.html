@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <base target="_top">
 <meta charset="utf-8">
@@ -423,16 +423,16 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 </head>
 <body>
 <div id="bg"></div>
-<aside class="side" aria-label="Navigasi">
+<aside class="side" aria-label="Navigation">
   <div class="brand"><div class="bl" id="blogo">A</div><div><b>PA Dashboard</b><small>ADTEC JTM Kampus Shah Alam</small></div></div>
   <nav class="snav">
     <div class="lbl">Dashboard</div>
-    <button class="on" data-go="ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Ringkasan</span></button>
-    <button data-go="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Analisis</span></button>
-    <button data-go="pelajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.3.2 3.9 1.8 4.4 4.4"/></svg><span>Pelajar</span></button>
-    <button data-go="tugasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Tugasan</span></button>
-    <div class="lbl">Pelajar</div>
-    <button data-v="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Kemaskini</span></button>
+    <button class="on" data-go="ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></button>
+    <button data-go="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Analysis</span></button>
+    <button data-go="pelajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.3.2 3.9 1.8 4.4 4.4"/></svg><span>Students</span></button>
+    <button data-go="tugasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Tasks</span></button>
+    <div class="lbl">Students</div>
+    <button data-v="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Update</span></button>
   </nav>
   <div class="side-foot">CAAM Approved Maintenance Training Organisation<br><b>ATO/2013/06</b></div>
 </aside>
@@ -447,22 +447,22 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
     <div class="hd-right"><span class="chip2" id="updAt"></span><span class="ato">CAAM · ATO/2013/06</span></div>
     <nav class="seg" role="tablist">
       <button class="on" data-v="dash" role="tab">Dashboard</button>
-      <button data-v="upd" role="tab">Kemaskini Status</button>
+      <button data-v="upd" role="tab">Update Status</button>
     </nav>
   </header>
 
-  <div class="ticker" aria-label="Kemaskini terkini"><div class="tk-track" id="tk"></div></div>
-  <div id="loading" class="loading"><div class="spin"></div><div>Memuatkan data…</div></div>
+  <div class="ticker" aria-label="Latest updates"><div class="tk-track" id="tk"></div></div>
+  <div id="loading" class="loading"><div class="spin"></div><div>Loading data…</div></div>
 
   <main id="view-dash" hidden>
     <section class="hero">
       <div class="eyebrow">Practical Validation & Practical Assessment</div>
-      <h2>Kemajuan setiap batch,<br>sekilas pandang.</h2>
-      <p>Seret kad untuk menukar batch. Ketik pelajar untuk lihat kemajuan individu.</p>
-      <div id="demoBox" hidden><span class="demo">Mod demo · nama contoh</span><br><label class="upl">📷 Cuba dengan gambar pelajar sebenar<input type="file" id="upl" accept="image/*" multiple hidden></label><div class="upn">Pilih gambar dari folder batch (cth. 22025). Gambar diproses dalam pelayar anda sahaja dan tidak dimuat naik.</div></div>
+      <h2>Every batch’s progress,<br>at a glance.</h2>
+      <p>Drag the cards to switch batch. Tap a student to see individual progress.</p>
+      <div id="demoBox" hidden><span class="demo">Demo mode · sample names</span><br><label class="upl">📷 Try with real student photos<input type="file" id="upl" accept="image/*" multiple hidden></label><div class="upn">Pick photos from a batch folder (e.g. 22025). Photos are processed in your browser only and are not uploaded.</div></div>
     </section>
-    <div class="carousel" id="car" tabindex="0" aria-label="Pilih batch"><div class="stage" id="stage"></div></div>
-    <div class="nav"><button class="navbtn" id="prev" aria-label="Sebelum">‹</button><div class="dots" id="dots"></div><button class="navbtn" id="next" aria-label="Seterusnya">›</button></div>
+    <div class="carousel" id="car" tabindex="0" aria-label="Choose batch"><div class="stage" id="stage"></div></div>
+    <div class="nav"><button class="navbtn" id="prev" aria-label="Previous">‹</button><div class="dots" id="dots"></div><button class="navbtn" id="next" aria-label="Next">›</button></div>
     <section class="banner" id="ringkasan">
       <div class="bn-info">
         <div class="bn-eye" id="bnEye">Practical Validation &amp; Assessment</div>
@@ -470,12 +470,12 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
         <p class="bn-sub" id="bnSub">&nbsp;</p>
         <div class="bn-stats" id="bnStats"></div>
       </div>
-      <div class="eng" id="eng"><div class="eng-hint">Seret untuk putar · ketik untuk leraikan</div>
-        <div class="eng-ui"><button id="engX" type="button">Leraikan modul</button>
-          <span class="eng-leg"><span><i style="background:#3a4558"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#dfe7f1"></i>Assessment</span></span></div>
+      <div class="eng" id="eng"><div class="eng-hint">Drag to rotate · tap to explode</div>
+        <div class="eng-ui"><button id="engX" type="button">Explode modules</button>
+          <span class="eng-leg"><span><i style="background:#3a4558"></i>Not started</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#dfe7f1"></i>Assessment</span></span></div>
       </div>
     </section>
-    <div class="sech" id="analisis"><div><h3>Analisis batch</h3><p id="anaSub">&nbsp;</p></div></div>
+    <div class="sech" id="analisis"><div><h3>Batch analysis</h3><p id="anaSub">&nbsp;</p></div></div>
     <section class="ana" id="ana"></section>
     <section class="panel" id="panel"></section>
     <div class="foot" id="foot"></div>
@@ -483,9 +483,9 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 
   <main id="view-upd" hidden>
     <section class="hero" style="padding-bottom:0">
-      <div class="eyebrow">Untuk pelajar</div>
-      <h2>Kemaskini status anda.</h2>
-      <p>Tandakan tugasan yang telah selesai <b>Validation</b> atau <b>Assessment</b>.</p>
+      <div class="eyebrow">For students</div>
+      <h2>Update your status.</h2>
+      <p>Mark the tasks you have completed for <b>Validation</b> and/or <b>Assessment</b>.</p>
     </section>
     <section class="ucard fade" id="ucard"></section>
   </main>
@@ -493,7 +493,7 @@ h4.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
-<div class="savebar" id="savebar"><span id="saveTxt">0 perubahan</span><button class="btn ghost" id="discard" style="background:rgba(255,255,255,.14);color:#fff">Batal</button><button class="btn" id="saveBtn">Simpan</button></div>
+<div class="savebar" id="savebar"><span id="saveTxt">0 changes</span><button class="btn ghost" id="discard" style="background:rgba(255,255,255,.14);color:#fff">Cancel</button><button class="btn" id="saveBtn">Save</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="config.js?v=3"></script>
@@ -524,7 +524,7 @@ const splitEmoji=s=>{ if(window.Intl&&Intl.Segmenter){return [...new Intl.Segmen
 function api(fn,...args){
   if(MODE==='demo') return Promise.resolve().then(()=>DEMO[fn](...args));
   if(MODE==='api') return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:fn,args})})
-    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'Ralat pelayan');return j.result});
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'Server error');return j.result});
   return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
@@ -571,8 +571,8 @@ const st_=id=>st(id);
 /* ================= Ticker ================= */
 function renderTicker(){
   const R=(S.data.recent||[]).slice(0,14),B=S.data.batches;
-  const lab=x=>x==='L'?'Validation + Assessment':x==='A'?'Assessment':x==='X'?'Validation':'dikosongkan';
-  const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?m+' min lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
+  const lab=x=>x==='L'?'Validation + Assessment':x==='A'?'Assessment':x==='X'?'Validation':'cleared';
+  const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
   let items=R.map(r=>{const b=B.find(z=>z.id===r.b);return `<b>${esc(shortName(r.name))}</b> ${esc(r.code)} · <em>${lab(r.to)}</em> · ${esc(b?b.name:r.b)} · ${ago(r.t)}`});
   if(items.length<4)items=items.concat(B.map(b=>{const x=bstat(b.id);return `<b>${esc(b.name)}</b> · ${esc(b.sem||'')} · Validation <em>${pct(x.vp)}</em> · Assessment <em>${pct(x.ap)}</em>`}));
   const html=items.map(i=>`<span>${i}</span>`).join('');
@@ -584,12 +584,12 @@ function renderBanner(b,A){
   const s=A.s,ok=A.stud.filter(x=>x.st==='ok').length,rd=Object.values(A.ready).reduce((n,r)=>n+r.L.length,0);
   $('#bnEye').textContent='Practical Validation & Assessment · '+(b.sem||'');
   $('#bnTitle').textContent=b.name;
-  $('#bnSub').textContent='Batch '+b.id+' · '+s.n+' pelajar · '+S.data.tasks.length+' tugasan practical (CAAM Part-66). Setiap bilah kipas mewakili satu tugasan.';
-  const it=[[s.n,'Pelajar'],[pct(s.vp),'Validation · semua tugasan'],[pct(s.ap),'Assessment · semua tugasan'],[A.dueT.length?ok+'/'+s.n:'—','Ikut jadual'],[rd,'Sedia dinilai'],[A.openT.length,'Tugasan dibuka']];
+  $('#bnSub').textContent='Batch '+b.id+' · '+s.n+' students · '+S.data.tasks.length+' practical tasks (CAAM Part-66). Each fan blade represents one task.';
+  const it=[[s.n,'Students'],[pct(s.vp),'Validation · all tasks'],[pct(s.ap),'Assessment · all tasks'],[A.dueT.length?ok+'/'+s.n:'—','On track'],[rd,'Ready to assess'],[A.openT.length,'Tasks open']];
   $('#bnStats').innerHTML=it.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
   const T=S.data.tasks,n=Math.max(1,s.n);
   ENG.state=code=>({v:s.task[code].v/n,a:s.task[code].a/n});
-  ENG.label=sem=>{const x=s.sem[sem];if(!x)return'';const c=Math.max(1,x.c*n);return `<b>Sem ${sem}</b> · ${x.c} tugasan<br>V ${pct(x.v/c)} · A ${pct(x.a/c)}`};
+  ENG.label=sem=>{const x=s.sem[sem];if(!x)return'';const c=Math.max(1,x.c*n);return `<b>Sem ${sem}</b> · ${x.c} tasks<br>V ${pct(x.v/c)} · A ${pct(x.a/c)}`};
   if(ENG.main)ENG.main.refresh();else initEngine();
 }
 
@@ -597,7 +597,7 @@ function renderBanner(b,A){
 const ENG={};
 function initEngine(){
   const host=$('#eng');
-  if(!window.THREE){host.insertAdjacentHTML('beforeend','<div class="eng-fallback">Model 3D tidak dapat dimuat.</div>');return}
+  if(!window.THREE){host.insertAdjacentHTML('beforeend','<div class="eng-fallback">The 3D model could not be loaded.</div>');return}
   try{ENG.main=makeEngine(host,()=>ENG.state,sem=>ENG.label(sem))}catch(e){console.error(e)}
   $('#engX').onclick=()=>ENG.main&&ENG.main.toggle();
 }
@@ -660,7 +660,7 @@ function makeEngine(host,getState,getLabel){
   }
   // interaksi
   let exploded=0,ex=0,drag=null,vy=0,w=0,h=0,visible=true,raf=0,t0=performance.now();
-  const toggle=()=>{exploded=exploded?0:1;host.classList.toggle('exp',!!exploded);$('#engX')&&host.id==='eng'&&($('#engX').textContent=exploded?'Pasang semula':'Leraikan modul');kick()};
+  const toggle=()=>{exploded=exploded?0:1;host.classList.toggle('exp',!!exploded);$('#engX')&&host.id==='eng'&&($('#engX').textContent=exploded?'Reassemble':'Explode modules');kick()};
   host.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ry:yaw.rotation.y,rx:yaw.rotation.x,m:0};host.style.cursor='grabbing'});
   const onMove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=1;
     yaw.rotation.y=drag.ry+dx*.008;yaw.rotation.x=Math.max(-.5,Math.min(.5,drag.rx+dy*.004));kick()};
@@ -694,52 +694,52 @@ function makeEngine(host,getState,getLabel){
 /* ================= Kad analisis ================= */
 function renderAnalysis(b,A){
   const s=A.s,n=Math.max(1,s.n);
-  $('#anaSub').textContent=`${b.name} · ${b.sem||''} · tugasan matang = semester sebelum semester semasa (${A.dueT.length} tugasan)`;
+  $('#anaSub').textContent=`${b.name} · ${b.sem||''} · due tasks = semesters before the current one (${A.dueT.length} tasks)`;
   const grp={ok:[],risk:[],behind:[]};A.stud.forEach(x=>grp[x.st].push(x));
-  const nm=L=>L.length?`<div class="names">${L.slice(0,24).map(x=>`<button data-sid="${esc(x.s.id)}">${esc(shortName(x.s.name))}</button>`).join('')}${L.length>24?`<span class="ahint">+${L.length-24} lagi</span>`:''}</div>`:'';
-  const c1=`<div class="acard"><h5><span class="ic">🎯</span>Status ikut jadual</h5><div class="ahint">Assessment selesai bagi tugasan semester lepas</div>
-    ${A.dueT.length?`<div class="big">${Math.round(grp.ok.length/n*100)}%<span style="font-size:14px;color:var(--ink3);font-weight:600;letter-spacing:0"> ikut jadual</span></div>
+  const nm=L=>L.length?`<div class="names">${L.slice(0,24).map(x=>`<button data-sid="${esc(x.s.id)}">${esc(shortName(x.s.name))}</button>`).join('')}${L.length>24?`<span class="ahint">+${L.length-24} more</span>`:''}</div>`:'';
+  const c1=`<div class="acard"><h5><span class="ic">🎯</span>Schedule status</h5><div class="ahint">Assessments completed for tasks from earlier semesters</div>
+    ${A.dueT.length?`<div class="big">${Math.round(grp.ok.length/n*100)}%<span style="font-size:14px;color:var(--ink3);font-weight:600;letter-spacing:0"> on track</span></div>
     <div class="stack"><i style="width:${grp.ok.length/n*100}%;background:var(--l)"></i><i style="width:${grp.risk.length/n*100}%;background:var(--v)"></i><i style="width:${grp.behind.length/n*100}%;background:#FF453A"></i></div>
-    <div class="kv"><div><span><i class="dot" style="background:var(--l)"></i>Ikut jadual (≥80%)</span><b>${grp.ok.length}</b></div><div><span><i class="dot" style="background:var(--v)"></i>Perlu perhatian (50–79%)</span><b>${grp.risk.length}</b></div><div><span><i class="dot" style="background:#FF453A"></i>Ketinggalan (&lt;50%)</span><b>${grp.behind.length}</b></div></div>
-    ${grp.behind.length?`<div class="ahint" style="margin:10px 0 0">Ketinggalan:</div>${nm(grp.behind)}`:''}`
-    :`<div class="empty">Batch ini di semester pertama, jadi belum ada tugasan matang untuk dinilai.</div>`}</div>`;
+    <div class="kv"><div><span><i class="dot" style="background:var(--l)"></i>On track (≥80%)</span><b>${grp.ok.length}</b></div><div><span><i class="dot" style="background:var(--v)"></i>Needs attention (50–79%)</span><b>${grp.risk.length}</b></div><div><span><i class="dot" style="background:#FF453A"></i>Behind (&lt;50%)</span><b>${grp.behind.length}</b></div></div>
+    ${grp.behind.length?`<div class="ahint" style="margin:10px 0 0">Behind:</div>${nm(grp.behind)}`:''}`
+    :`<div class="empty">This batch is in its first semester, so no tasks are due yet.</div>`}</div>`;
   const F=A.funnel,fw=x=>pct(x/F.cells);
-  const c2=`<div class="acard"><h5><span class="ic">🔻</span>Corong Validation → Assessment</h5><div class="ahint">Semua tugasan yang telah dibuka (Sem 1–${Math.min(A.cur,maxSem())}) × pelajar</div>
+  const c2=`<div class="acard"><h5><span class="ic">🔻</span>Validation → Assessment funnel</h5><div class="ahint">All open tasks (Sem 1–${Math.min(A.cur,maxSem())}) × students</div>
     <div class="funnel">
-     <div class="fn"><span>Jumlah</span><div class="bar"><i style="width:100%;background:#c9d2e0"></i></div><b>${F.cells}</b></div>
+     <div class="fn"><span>Total</span><div class="bar"><i style="width:100%;background:#c9d2e0"></i></div><b>${F.cells}</b></div>
      <div class="fn"><span>Validation</span><div class="bar"><i style="width:${fw(F.nv)};background:var(--v)"></i></div><b>${fw(F.nv)}</b></div>
      <div class="fn"><span>Assessment</span><div class="bar"><i style="width:${fw(F.na)};background:var(--l)"></i></div><b>${fw(F.na)}</b></div>
-     <div class="fn"><span>Belum mula</span><div class="bar"><i style="width:${fw(F.n0)};background:#FF9F9A"></i></div><b>${fw(F.n0)}</b></div>
-    </div><div class="conv">Kadar penukaran Validation → Assessment: <b>${F.nv?Math.round(F.na/F.nv*100):0}%</b></div></div>`;
+     <div class="fn"><span>Not started</span><div class="bar"><i style="width:${fw(F.n0)};background:#FF9F9A"></i></div><b>${fw(F.n0)}</b></div>
+    </div><div class="conv">Validation → Assessment conversion: <b>${F.nv?Math.round(F.na/F.nv*100):0}%</b></div></div>`;
   const RL=Object.values(A.ready).sort((x,y)=>y.L.length-x.L.length);
-  const c3=`<div class="acard"><h5><span class="ic">✅</span>Sedia untuk assessment</h5><div class="ahint">Sudah validation, belum assessment — senarai untuk sesi penilaian seterusnya</div>
-    ${RL.length?`<div class="rlist">${RL.map(r=>`<details class="ritem"><summary><span>${esc(r.t.code)}<small>${r.t.type==='I'?'Internal':'External'} · Sem ${r.t.sem}</small></span><span class="cnt am">${r.L.length}</span></summary>${nm(r.L.map(x=>({s:x})))}</details>`).join('')}</div>`:`<div class="empty">Tiada pelajar menunggu assessment.</div>`}</div>`;
-  const c4=`<div class="acard"><h5><span class="ic">🚧</span>Tugasan tersekat</h5><div class="ahint">Kadar assessment terendah antara tugasan yang dibuka</div>
-    <div class="hb">${A.bott.map(x=>`<div><b>${esc(x.t.code)}</b><div class="bar"><i class="v" style="width:${pct(x.v)}"></i><i class="l" style="width:${pct(x.a)}"></i></div><em>A ${pct(x.a)} · V ${pct(x.v)}</em></div>`).join('')||'<div class="empty">Tiada data.</div>'}</div></div>`;
+  const c3=`<div class="acard"><h5><span class="ic">✅</span>Ready for assessment</h5><div class="ahint">Validated but not yet assessed — your list for the next assessment session</div>
+    ${RL.length?`<div class="rlist">${RL.map(r=>`<details class="ritem"><summary><span>${esc(r.t.code)}<small>${r.t.type==='I'?'Internal':'External'} · Sem ${r.t.sem}</small></span><span class="cnt am">${r.L.length}</span></summary>${nm(r.L.map(x=>({s:x})))}</details>`).join('')}</div>`:`<div class="empty">No students waiting for assessment.</div>`}</div>`;
+  const c4=`<div class="acard"><h5><span class="ic">🚧</span>Bottleneck tasks</h5><div class="ahint">Lowest assessment rate among open tasks</div>
+    <div class="hb">${A.bott.map(x=>`<div><b>${esc(x.t.code)}</b><div class="bar"><i class="v" style="width:${pct(x.v)}"></i><i class="l" style="width:${pct(x.a)}"></i></div><em>A ${pct(x.a)} · V ${pct(x.v)}</em></div>`).join('')||'<div class="empty">No data.</div>'}</div></div>`;
   const ie=k=>{const x=A.ie[k],c=Math.max(1,x.c);return `<div class="col"><b>${k==='I'?'Internal':'External'}</b>
     <div class="r"><span>Validation</span><span>${pct(x.v/c)}</span></div><div class="bar"><i class="v" style="width:${pct(x.v/c)}"></i></div>
     <div class="r"><span>Assessment</span><span>${pct(x.a/c)}</span></div><div class="bar"><i class="l" style="width:${pct(x.a/c)}"></i></div></div>`};
-  const c5=`<div class="acard"><h5><span class="ic">⚖️</span>Internal lawan External</h5><div class="ahint">Kadar selesai bagi tugasan yang dibuka</div><div class="ie">${ie('I')}${ie('E')}</div></div>`;
+  const c5=`<div class="acard"><h5><span class="ic">⚖️</span>Internal vs External</h5><div class="ahint">Completion rate for open tasks</div><div class="ie">${ie('I')}${ie('E')}</div></div>`;
   // trend
   const W=(S.data.weekly||{})[b.id]||{},weeks=[];const now=new Date();const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
   for(let i=11;i>=0;i--){const d=new Date(mon);d.setDate(d.getDate()-i*7);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');weeks.push({k,d,v:(W[k]||[0,0])[0],a:(W[k]||[0,0])[1]})}
   const mxw=Math.max(1,...weeks.map(x=>Math.max(x.v,x.a))),tot=weeks.reduce((n,x)=>n+x.v+x.a,0);
   const svg=`<svg class="trend" viewBox="0 0 600 170" preserveAspectRatio="none">${weeks.map((x,i)=>{const bw=600/12,X=i*bw+8,hv=x.v/mxw*120,ha=x.a/mxw*120;
     return `<rect x="${X}" y="${140-hv}" width="${bw/2-8}" height="${hv}" rx="3" fill="#FF9F0A"/><rect x="${X+bw/2-6}" y="${140-ha}" width="${bw/2-8}" height="${ha}" rx="3" fill="#30D158"/><text x="${X+bw/2-6}" y="160" text-anchor="middle">${x.d.getDate()}/${x.d.getMonth()+1}</text>`}).join('')}<line x1="0" y1="140.5" x2="600" y2="140.5" stroke="#e3e7ee"/></svg>`;
-  const c6=`<div class="acard w8"><h5><span class="ic">📈</span>Aliran mingguan (12 minggu)</h5><div class="ahint">Bilangan tugasan baharu ditanda Validation (oren) dan Assessment (hijau) melalui sistem</div>
-    ${tot?svg:`<div class="empty">Belum ada kemaskini melalui sistem untuk batch ini. Aliran akan terbina apabila pelajar mula menanda status.</div>`}</div>`;
+  const c6=`<div class="acard w8"><h5><span class="ic">📈</span>Weekly trend (12 weeks)</h5><div class="ahint">New tasks marked Validation (orange) and Assessment (green) through the system</div>
+    ${tot?svg:`<div class="empty">No updates through the system for this batch yet. The trend builds as students start marking their status.</div>`}</div>`;
   const idle=A.stud.filter(x=>x.st!=='ok'||(x.idle!==null&&x.idle>30)).sort((x,y)=>(x.p??1)-(y.p??1)).slice(0,12);
-  const c7=`<div class="acard"><h5><span class="ic">⚠️</span>Bendera risiko</h5><div class="ahint">Ketinggalan jadual atau tiada kemaskini &gt;30 hari</div>
-    ${idle.length?`<div class="rlist">${idle.map(x=>`<details class="ritem"><summary><span>${esc(shortName(x.s.name))}<small>${x.p===null?'':pct(x.p)+' tugasan matang'}${x.idle!==null&&x.idle>30?' · '+x.idle+' hari tiada kemaskini':''}</small></span><span class="cnt ${x.st==='behind'?'rd':'am'}">${x.st==='behind'?'!':'•'}</span></summary>${nm([x])}</details>`).join('')}</div>`:`<div class="empty">Tiada pelajar berisiko. 👍</div>`}</div>`;
+  const c7=`<div class="acard"><h5><span class="ic">⚠️</span>Risk flags</h5><div class="ahint">Behind schedule or no update for &gt;30 days</div>
+    ${idle.length?`<div class="rlist">${idle.map(x=>`<details class="ritem"><summary><span>${esc(shortName(x.s.name))}<small>${x.p===null?'':pct(x.p)+' of due tasks'}${x.idle!==null&&x.idle>30?' · no update for '+x.idle+' days':''}</small></span><span class="cnt ${x.st==='behind'?'rd':'am'}">${x.st==='behind'?'!':'•'}</span></summary>${nm([x])}</details>`).join('')}</div>`:`<div class="empty">No students at risk. 👍</div>`}</div>`;
   // heatmap
   const cols=A.openT.length?A.openT:S.data.tasks.filter(t=>t.sem===Math.min(...S.data.tasks.map(t=>t.sem)));
   const bySem={};cols.forEach(t=>(bySem[t.sem]=bySem[t.sem]||[]).push(t));
   const rows=s.ranked;
-  const heat=`<div class="acard w12" id="heatmap"><h5><span class="ic">🟩</span>Peta haba pelajar × tugasan</h5><div class="ahint">Disusun ikut kedudukan assessment. Ketik nama untuk profil.</div>
+  const heat=`<div class="acard w12" id="heatmap"><h5><span class="ic">🟩</span>Student × task heatmap</h5><div class="ahint">Sorted by assessment rank. Tap a name to open the profile.</div>
     <div class="heat"><table><thead><tr><th class="sm"></th>${Object.keys(bySem).map(k=>`<th class="sm" colspan="${bySem[k].length}">Sem ${k}</th>`).join('')}</tr>
-    <tr><th class="sm">Pelajar</th>${cols.map(t=>`<th title="${esc(t.code)}">${esc(t.code)}</th>`).join('')}</tr></thead>
+    <tr><th class="sm">Student</th>${cols.map(t=>`<th title="${esc(t.code)}">${esc(t.code)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r=>{const rec=S.data.rec[r.s.id]||{};return `<tr><td class="nm" data-sid="${esc(r.s.id)}">${esc(shortName(r.s.name))}</td>${cols.map(t=>`<td class="c ${rec[t.code]||''}" title="${esc(r.s.name)} · ${esc(t.code)}"></td>`).join('')}</tr>`}).join('')}</tbody></table></div>
-    <div class="hlegend"><span><i class="dot" style="background:#eef1f6"></i>Belum</span><span><i class="dot" style="background:var(--v)"></i>Validation</span><span><i class="dot" style="background:#64D2FF"></i>Assessment</span><span><i class="dot" style="background:var(--l)"></i>Kedua-dua</span></div></div>`;
+    <div class="hlegend"><span><i class="dot" style="background:#eef1f6"></i>Not started</span><span><i class="dot" style="background:var(--v)"></i>Validation</span><span><i class="dot" style="background:#64D2FF"></i>Assessment</span><span><i class="dot" style="background:var(--l)"></i>Both</span></div></div>`;
   $('#ana').innerHTML=c1+c2+c3+c4+c5+c7+c6+heat;
   $('#ana').querySelectorAll('[data-sid]').forEach(e=>e.onclick=ev=>{ev.preventDefault();openInd(e.dataset.sid)});
   tiltCards();
@@ -904,9 +904,9 @@ async function demoPhotos(e){
   const files=[...e.target.files].filter(f=>/^image\//.test(f.type)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(!files.length)return;
   const b=S.data.batches[S.idx],L=inBatch(b.id),n=Math.min(files.length,L.length);
-  toast('Memproses '+n+' gambar…');
+  toast('Processing '+n+' photos…');
   for(let i=0;i<n;i++){const s=L[i];try{S.photos[s.id]=await makePhotoSticker(await shrink(files[i]));s.photo=true;paintPhoto(s.id)}catch(err){}}
-  renderPanel();toast('✓ '+n+' gambar dipaparkan untuk '+b.name);e.target.value='';
+  renderPanel();toast('✓ '+n+' photos shown for '+b.name);e.target.value='';
 }
 
 /* ================= Tema ================= */
@@ -933,7 +933,7 @@ function cardHTML(b,i){
    <div class="card-in">
      <div class="c-top"><span class="pill">Intake</span>${b.sem?`<span class="pill soft">${esc(b.sem)}</span>`:''}</div>
      <div class="c-name">${esc(nm)}</div>
-     <div class="c-code">Batch ${esc(b.id)} · ${s.n} pelajar</div>
+     <div class="c-code">Batch ${esc(b.id)} · ${s.n} students</div>
      <div class="c-ring">${ring(s.ap,132,13,t.a,t.b,'rgba(0,0,0,.07)','g'+i)}<div class="lbl"><b>${pct(s.ap)}</b><span>Assessment</span></div></div>
      <div class="c-stats"><div><b>${pct(s.vp)}</b><span>Validation</span></div><div><b>${s.half}/${s.n}</b><span>Assessment ≥ 50%</span></div></div>
    </div>
@@ -991,7 +991,7 @@ function personBtn(r,k){
     <div class="nm">${esc(shortName(r.s.name))}</div><div class="pc">A ${pct(r.ap)} · V ${pct(r.vp)}</div></button>`;
 }
 function renderPanel(){
-  const b=S.data.batches[S.idx]; if(!b){$('#panel').innerHTML='<p>Tiada batch.</p>';return}
+  const b=S.data.batches[S.idx]; if(!b){$('#panel').innerHTML='<p>No batches.</p>';return}
   const AN=analyse(b);renderBanner(b,AN);renderAnalysis(b,AN);
   const s=bstat(b.id), T=S.data.tasks;
   const top=s.ranked.slice(0,5), bot=s.ranked.slice().reverse().slice(0,5);
@@ -1001,20 +1001,20 @@ function renderPanel(){
   <div class="fade">
   ${s.n?`<h4 class="sec" style="margin-top:0">Prestasi Practical Assessment</h4>
   <div class="ranks">
-    <div class="rank"><div class="rank-h"><b>Top 5</b><span class="tag up">▲ TERTINGGI</span></div><div class="people">${top.map((r,k)=>personBtn(r,k+1)).join('')}</div></div>
-    <div class="rank"><div class="rank-h"><b>Bottom 5</b><span class="tag down">▼ PERLU DIBANTU</span></div><div class="people">${bot.map((r,k)=>personBtn(r,s.n-k)).join('')}</div></div>
+    <div class="rank"><div class="rank-h"><b>Top 5</b><span class="tag up">▲ HIGHEST</span></div><div class="people">${top.map((r,k)=>personBtn(r,k+1)).join('')}</div></div>
+    <div class="rank"><div class="rank-h"><b>Bottom 5</b><span class="tag down">▼ NEEDS SUPPORT</span></div><div class="people">${bot.map((r,k)=>personBtn(r,s.n-k)).join('')}</div></div>
   </div>`:''}
-  <h4 class="sec">Kemajuan ikut semester</h4>
-  <div class="sems">${sems.map(n=>{const x=s.sem[n],c=Math.max(1,x.c*s.n);return `<div class="sem-row"><div class="n">Sem ${n}<small>${x.c} tugasan</small></div>
+  <h4 class="sec">Progress by semester</h4>
+  <div class="sems">${sems.map(n=>{const x=s.sem[n],c=Math.max(1,x.c*s.n);return `<div class="sem-row"><div class="n">Sem ${n}<small>${x.c} tasks</small></div>
     <div class="bar"><i class="v" style="width:${pct(x.v/c)}"></i><i class="l" style="width:${pct(x.a/c)}"></i></div><div class="p">V ${pct(x.v/c)} · A ${pct(x.a/c)}</div></div>`}).join('')}</div>
   <div class="legend"><span><i style="background:rgba(255,214,10,.7)"></i>Validation (X)</span><span><i style="background:#30D158"></i>Assessment (L)</span></div>
-  <h4 class="sec" id="tugasan">Tugasan</h4>
-  <div class="filters" id="tf">${[['all','Semua'],['I','Internal'],['E','External'],...sems.map(n=>['s'+n,'Sem '+n])].map(([k,l])=>`<button class="fbtn${S.filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+  <h4 class="sec" id="tugasan">Tasks</h4>
+  <div class="filters" id="tf">${[['all','All'],['I','Internal'],['E','External'],...sems.map(n=>['s'+n,'Sem '+n])].map(([k,l])=>`<button class="fbtn${S.filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
   <div class="tasks">${showT.map(t=>{const x=s.task[t.code],n=Math.max(1,s.n);return `<div class="task" title="${esc(t.desc)}"><div class="t1">${esc(t.code)}<span class="typ ${t.type}">${t.type==='I'?'INT':'EXT'}</span></div>
      <div class="bar"><i class="v" style="width:${pct(x.v/n)}"></i><i class="l" style="width:${pct(x.a/n)}"></i></div><div class="t2">V ${x.v} · A ${x.a} / ${s.n}</div></div>`}).join('')}</div>
-  <h4 class="sec" id="pelajar">Senarai pelajar</h4>
-  <div class="listtools"><input class="search" id="q" placeholder="Cari nama pelajar" value="${esc(S.q)}">
-   <select class="sel" id="sort"><option value="a"${S.sort==='a'?' selected':''}>Assessment tertinggi</option><option value="lo"${S.sort==='lo'?' selected':''}>Assessment terendah</option><option value="n"${S.sort==='n'?' selected':''}>Ikut no.</option></select></div>
+  <h4 class="sec" id="pelajar">Student list</h4>
+  <div class="listtools"><input class="search" id="q" placeholder="Search student name" value="${esc(S.q)}">
+   <select class="sel" id="sort"><option value="a"${S.sort==='a'?' selected':''}>Highest assessment</option><option value="lo"${S.sort==='lo'?' selected':''}>Lowest assessment</option><option value="n"${S.sort==='n'?' selected':''}>By number</option></select></div>
   <div class="srows" id="srows"></div>
   </div>`;
   $('#tf').onclick=e=>{const f=e.target.closest('[data-f]');if(f){S.filt=f.dataset.f;renderPanel()}};
@@ -1022,7 +1022,7 @@ function renderPanel(){
   $('#sort').onchange=e=>{S.sort=e.target.value;renderRows(s)};
   $('#panel').querySelectorAll('.person').forEach(p=>p.onclick=()=>openInd(p.dataset.sid));
   renderRows(s);
-  $('#foot').textContent='Data dikemas kini: '+new Date(S.data.at).toLocaleString('ms-MY');
+  $('#foot').textContent='Data updated: '+new Date(S.data.at).toLocaleString('en-GB');
   const order=[...top,...bot].map(r=>r.s.id).concat(s.L.map(x=>x.id));
   ensurePhotos([...new Set(order)]);
 }
@@ -1033,7 +1033,7 @@ function renderRows(s){
   $('#srows').innerHTML=R.map(r=>`<button class="srow" data-sid="${esc(r.s.id)}"><span class="no">${r.s.no||''}</span><div class="ph" data-ph="${esc(r.s.id)}">${phInner(r.s.id,r.s.name)}</div>
     <div class="nm">${esc(r.s.name)}<small>V ${r.v}/${r.n} · A ${r.a}/${r.n}</small></div>
     <div class="bars"><div class="bar"><i class="v" style="width:${pct(r.vp)}"></i></div><div class="bar"><i class="l" style="width:${pct(r.ap)}"></i></div></div>
-    <div class="pct">${pct(r.ap)}</div></button>`).join('')||'<div class="muted" style="padding:14px">Tiada padanan.</div>';
+    <div class="pct">${pct(r.ap)}</div></button>`).join('')||'<div class="muted" style="padding:14px">No matches.</div>';
   $('#srows').querySelectorAll('.srow').forEach(p=>p.onclick=()=>openInd(p.dataset.sid));
 }
 
@@ -1053,20 +1053,20 @@ function drawInd(){
   $('#sheet').innerHTML=`<div class="grab"></div><button class="x" aria-label="Tutup" id="xb">✕</button>
   <div class="ind"><div class="ph" data-ph="${esc(s.id)}">${phInner(s.id,s.name)}</div>
    <div><div class="bn">${esc(b.name)}${b.sem?' · '+esc(b.sem):''}</div><h3>${esc(s.name)}</h3>
-    <div class="bn">Kedudukan ${rank} daripada ${bstat(s.b).n} dalam batch</div>
+    <div class="bn">Rank ${rank} of ${bstat(s.b).n} in batch</div>
     <div class="rings">
      <div class="rg">${ring(x.vp,64,8,'#FF9F0A','#FFD60A','rgba(0,0,0,.07)','iv')}<div><b>${pct(x.vp)}</b><span>Validation · ${x.v}/${x.n}</span></div></div>
      <div class="rg">${ring(x.ap,64,8,'#30D158','#7CF29A','rgba(0,0,0,.07)','ia')}<div><b>${pct(x.ap)}</b><span>Assessment · ${x.a}/${x.n}</span></div></div>
     </div></div></div>
-  <div class="eng sm" id="engInd"><div class="eng-hint">Enjin pelajar ini · ketik untuk leraikan</div></div>
-  <div class="lg2"><span><i style="background:#fff;border:1px solid #ddd"></i>Belum</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#64D2FF"></i>Assessment</span><span><i style="background:#30D158"></i>Kedua-dua</span><span><i style="background:#0A84FF;border-radius:50%"></i>Internal</span><span><i style="background:#FF9F0A;border-radius:50%"></i>External</span></div>
-  <div class="filters" id="sf" style="margin-top:12px"><button class="fbtn${!S.semF?' on':''}" data-s="0">Semua</button>${sems.map(n=>`<button class="fbtn${S.semF===n?' on':''}" data-s="${n}">Sem ${n}</button>`).join('')}</div>
-  ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="tg">${groups[g].map(t=>{const v=r[t.code]||'';return `<div class="tc ${v}" title="${esc(t.desc)}"><span class="ty ${t.type}"></span><b>${esc(t.code)}</b><small>${v==='L'?'Validation + Assessment':v==='X'?'Validation':v==='A'?'Assessment':'Belum'}</small></div>`}).join('')}</div>`).join('')}
-  <div style="display:flex;gap:10px;margin-top:22px"><button class="btn acc" id="goUpd" style="flex:1">Kemaskini status pelajar ini</button></div>`;
+  <div class="eng sm" id="engInd"><div class="eng-hint">This student’s engine · tap to explode</div></div>
+  <div class="lg2"><span><i style="background:#fff;border:1px solid #ddd"></i>Not started</span><span><i style="background:#FF9F0A"></i>Validation</span><span><i style="background:#64D2FF"></i>Assessment</span><span><i style="background:#30D158"></i>Both</span><span><i style="background:#0A84FF;border-radius:50%"></i>Internal</span><span><i style="background:#FF9F0A;border-radius:50%"></i>External</span></div>
+  <div class="filters" id="sf" style="margin-top:12px"><button class="fbtn${!S.semF?' on':''}" data-s="0">All</button>${sems.map(n=>`<button class="fbtn${S.semF===n?' on':''}" data-s="${n}">Sem ${n}</button>`).join('')}</div>
+  ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}</div><div class="tg">${groups[g].map(t=>{const v=r[t.code]||'';return `<div class="tc ${v}" title="${esc(t.desc)}"><span class="ty ${t.type}"></span><b>${esc(t.code)}</b><small>${v==='L'?'Validation + Assessment':v==='X'?'Validation':v==='A'?'Assessment':'Not started'}</small></div>`}).join('')}</div>`).join('')}
+  <div style="display:flex;gap:10px;margin-top:22px"><button class="btn acc" id="goUpd" style="flex:1">Update this student’s status</button></div>`;
   $('#xb').onclick=closeInd;
   if(ENG.ind){ENG.ind.destroy();ENG.ind=null}
   if(window.THREE){const rr=S.data.rec[s.id]||{},fs=code=>{const v=rr[code];return{v:hasV(v)?1:0,a:hasA(v)?1:0}};
-    const lab=sem=>{const T=S.data.tasks.filter(t=>t.sem===sem);return `<b>Sem ${sem}</b> · ${T.length} tugasan<br>V ${T.filter(t=>hasV(rr[t.code])).length} · A ${T.filter(t=>hasA(rr[t.code])).length}`};
+    const lab=sem=>{const T=S.data.tasks.filter(t=>t.sem===sem);return `<b>Sem ${sem}</b> · ${T.length} tasks<br>V ${T.filter(t=>hasV(rr[t.code])).length} · A ${T.filter(t=>hasA(rr[t.code])).length}`};
     try{ENG.ind=makeEngine($('#engInd'),()=>fs,lab)}catch(e){console.error(e)}}
   $('#sf').onclick=e=>{const f=e.target.closest('[data-s]');if(f){S.semF=+f.dataset.s;drawInd()}};
   $('#goUpd').onclick=()=>{closeInd();showView('upd');S.upd={step:1,b:s.b,sid:s.id};renderUpd()};
@@ -1080,30 +1080,30 @@ function renderUpd(){
   const box=$('#ucard');
   if(U.step===1){
     const L=inBatch(U.b||'');
-    box.innerHTML=`<h3>${S.admin?'Mod Pengajar':'Sahkan identiti'}</h3>
-    <p class="lead">${S.admin?'Pilih mana-mana pelajar untuk dikemaskini.':'Pilih batch dan nama anda, kemudian masukkan No. Kad Pengenalan.'}</p>
+    box.innerHTML=`<h3>${S.admin?'Instructor mode':'Verify identity'}</h3>
+    <p class="lead">${S.admin?'Choose any student to update.':'Choose your batch and name, then enter your IC number.'}</p>
     <div class="row2"><div class="fld"><label>Batch</label><select class="inp" id="uB">${S.data.batches.map(b=>`<option value="${esc(b.id)}"${b.id===U.b?' selected':''}>${esc(b.name)}${b.sem?' · '+esc(b.sem):''}</option>`).join('')}</select></div>
-    <div class="fld"><label>Nama</label><select class="inp" id="uS"><option value="">— Pilih nama —</option>${L.map(s=>`<option value="${esc(s.id)}"${s.id===U.sid?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div></div>
-    ${S.admin?'':`<div class="fld"><label>No. Kad Pengenalan</label><input class="inp" id="uIC" inputmode="numeric" autocomplete="off" placeholder="cth. 061230140252"></div>`}
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" id="uGo">${S.admin?'Buka':'Teruskan'}</button>
-    ${S.admin?`<button class="linkbtn" id="uOut">Keluar mod pengajar</button>`:`<button class="linkbtn" id="uAdm">Log masuk pengajar</button>`}</div>
+    <div class="fld"><label>Name</label><select class="inp" id="uS"><option value="">— Choose name —</option>${L.map(s=>`<option value="${esc(s.id)}"${s.id===U.sid?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div></div>
+    ${S.admin?'':`<div class="fld"><label>IC number</label><input class="inp" id="uIC" inputmode="numeric" autocomplete="off" placeholder="e.g. 061230140252"></div>`}
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" id="uGo">${S.admin?'Open':'Continue'}</button>
+    ${S.admin?`<button class="linkbtn" id="uOut">Exit instructor mode</button>`:`<button class="linkbtn" id="uAdm">Instructor sign-in</button>`}</div>
     <div id="admBox"></div><div class="err" id="uErr"></div>`;
     $('#uB').onchange=e=>{U.b=e.target.value;U.sid='';renderUpd()};
     $('#uS').onchange=e=>U.sid=e.target.value;
     $('#uGo').onclick=async()=>{
-      const sid=$('#uS').value; if(!sid){$('#uErr').textContent='Sila pilih nama.';return}
+      const sid=$('#uS').value; if(!sid){$('#uErr').textContent='Please choose a name.';return}
       const btn=$('#uGo');btn.disabled=true;$('#uErr').textContent='';
       try{
         let res;
         if(S.admin)res={ok:true,needMatric:!stu(sid).photo};
-        else{const ic=$('#uIC').value.trim();if(!ic){$('#uErr').textContent='Masukkan No. Kad Pengenalan.';btn.disabled=false;return}
+        else{const ic=$('#uIC').value.trim();if(!ic){$('#uErr').textContent='Enter your IC number.';btn.disabled=false;return}
           res=await api('studentLogin',sid,ic);U.ic=ic}
-        if(!res||!res.ok){$('#uErr').textContent=(res&&res.msg)||'Pengesahan gagal.';btn.disabled=false;return}
+        if(!res||!res.ok){$('#uErr').textContent=(res&&res.msg)||'Verification failed.';btn.disabled=false;return}
         U.sid=sid;U.step=2;U.needMatric=res.needMatric;U.orig={...(S.data.rec[sid]||{})};U.draft={...U.orig};renderUpd();
-      }catch(e){$('#uErr').textContent='Ralat: '+(e.message||e);btn.disabled=false}
+      }catch(e){$('#uErr').textContent='Error: '+(e.message||e);btn.disabled=false}
     };
-    if($('#uAdm'))$('#uAdm').onclick=()=>{$('#admBox').innerHTML=`<div class="fld" style="margin-top:12px"><label>PIN pengajar</label><div style="display:flex;gap:8px"><input class="inp" id="pin" type="password" inputmode="numeric"><button class="btn" id="pinGo">Masuk</button></div></div>`;
-      $('#pin').focus();$('#pinGo').onclick=async()=>{const p=$('#pin').value.trim();const r=await api('adminLogin',p).catch(()=>null);if(r&&r.ok){S.admin=p;renderUpd();toast('Mod pengajar aktif')}else $('#uErr').textContent=(r&&r.msg)||'PIN salah.'}};
+    if($('#uAdm'))$('#uAdm').onclick=()=>{$('#admBox').innerHTML=`<div class="fld" style="margin-top:12px"><label>Instructor PIN</label><div style="display:flex;gap:8px"><input class="inp" id="pin" type="password" inputmode="numeric"><button class="btn" id="pinGo">Sign in</button></div></div>`;
+      $('#pin').focus();$('#pinGo').onclick=async()=>{const p=$('#pin').value.trim();const r=await api('adminLogin',p).catch(()=>null);if(r&&r.ok){S.admin=p;renderUpd();toast('Instructor mode on')}else $('#uErr').textContent=(r&&r.msg)||'Wrong PIN.'}};
     if($('#uOut'))$('#uOut').onclick=()=>{S.admin=null;renderUpd()};
     if(U.sid)$('#uS').value=U.sid;
     updSaveBar();return;
@@ -1111,16 +1111,16 @@ function renderUpd(){
   // langkah 2: senarai tugasan
   const s=stu(U.sid),b=S.data.batches.find(z=>z.id===s.b)||{};
   const groups={};S.data.tasks.forEach(t=>(groups[t.sem]=groups[t.sem]||[]).push(t));
-  box.innerHTML=`<div class="uhead"><div class="ph" data-ph="${esc(s.id)}">${phInner(s.id,s.name)}</div><div><b>${esc(s.name)}</b><span>${esc(b.name||s.b)}${b.sem?' · '+esc(b.sem):''}${S.admin?' · Mod pengajar':''}</span></div></div>
-   ${U.needMatric?`<div class="fld" style="margin-top:10px"><label>Gambar belum dipautkan — masukkan No. Matrik anda</label><div style="display:flex;gap:8px"><input class="inp" id="mat" placeholder="cth. 13225006" autocomplete="off"><button class="btn ghost" id="matGo">Pautkan</button></div></div>`:''}
-   <div class="lg2">Tandakan <b>&nbsp;Validation&nbsp;</b> dan/atau <b>&nbsp;Assessment&nbsp;</b> bagi setiap tugasan yang telah selesai. Kedua-duanya boleh ditanda serentak.</div>
-   ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}<span class="bulk"><button data-bulk="v" data-sem="${g}">Semua Validation</button><button data-bulk="a" data-sem="${g}">Semua Assessment</button></span></div><div class="trows">${groups[g].map(t=>trow(t)).join('')}</div>`).join('')}
-   <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn ghost" id="back">← Tukar pelajar</button><button class="btn ghost" id="viewMe">Lihat kemajuan</button></div>`;
+  box.innerHTML=`<div class="uhead"><div class="ph" data-ph="${esc(s.id)}">${phInner(s.id,s.name)}</div><div><b>${esc(s.name)}</b><span>${esc(b.name||s.b)}${b.sem?' · '+esc(b.sem):''}${S.admin?' · Instructor mode':''}</span></div></div>
+   ${U.needMatric?`<div class="fld" style="margin-top:10px"><label>Photo not linked yet — enter your matric number</label><div style="display:flex;gap:8px"><input class="inp" id="mat" placeholder="e.g. 13225006" autocomplete="off"><button class="btn ghost" id="matGo">Link</button></div></div>`:''}
+   <div class="lg2">Tick <b>&nbsp;Validation&nbsp;</b> and/or <b>&nbsp;Assessment&nbsp;</b> for each task you have completed. Both can be ticked together.</div>
+   ${Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="semh">Semester ${g}<span class="bulk"><button data-bulk="v" data-sem="${g}">All Validation</button><button data-bulk="a" data-sem="${g}">All Assessment</button></span></div><div class="trows">${groups[g].map(t=>trow(t)).join('')}</div>`).join('')}
+   <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn ghost" id="back">← Change student</button><button class="btn ghost" id="viewMe">View progress</button></div>`;
   renderUpdBind();
   $('#back').onclick=()=>{if(dirty()&&!confirmDiscard())return;U.step=1;renderUpd()};
   $('#viewMe').onclick=()=>openInd(s.id);
   if($('#matGo'))$('#matGo').onclick=async()=>{const m=$('#mat').value.trim();if(!m)return;const r=await api('setMyMatric',s.id,U.ic||'',m,S.admin||'').catch(e=>({ok:false,msg:String(e)}));
-    if(r&&r.ok&&r.photo){s.photo=true;delete S.photos[s.id];delete S.req[s.id];U.needMatric=false;renderUpd();ensurePhotos([s.id]);toast('Gambar dipautkan')}else toast((r&&r.msg)||'Gagal')};
+    if(r&&r.ok&&r.photo){s.photo=true;delete S.photos[s.id];delete S.req[s.id];U.needMatric=false;renderUpd();ensurePhotos([s.id]);toast('Photo linked')}else toast((r&&r.msg)||'Failed')};
   ensurePhotos([s.id]);updSaveBar();
 }
 function setFlag(code,k,on){const U=S.upd,cur=U.draft[code]||'';let v=hasV(cur),a=hasA(cur);if(k==='v')v=on;else a=on;const x=enc(v,a);if(x)U.draft[code]=x;else delete U.draft[code]}
@@ -1135,19 +1135,19 @@ function trow(t){const U=S.upd,v=U.draft[t.code]||'',o=U.orig[t.code]||'';
   <div class="tg2" data-c="${esc(t.code)}"><button data-k="v" class="${hasV(v)?'onV':''}" aria-pressed="${hasV(v)}"><i>${hasV(v)?'✓':''}</i>Validation</button><button data-k="a" class="${hasA(v)?'onA':''}" aria-pressed="${hasA(v)}"><i>${hasA(v)?'✓':''}</i>Assessment</button></div></div>`}
 function changes(){const U=S.upd;if(!U||U.step!==2)return{};const c={};new Set([...Object.keys(U.orig),...Object.keys(U.draft)]).forEach(k=>{if((U.orig[k]||'')!==(U.draft[k]||''))c[k]=U.draft[k]||''});return c}
 const dirty=()=>Object.keys(changes()).length>0;
-const confirmDiscard=()=>{if(MODE==='demo')return true;try{return window.confirm('Buang perubahan yang belum disimpan?')}catch(e){return true}};
-function updSaveBar(){const n=Object.keys(changes()).length;$('#saveTxt').textContent=n+' perubahan';$('#savebar').classList.toggle('show',n>0&&!$('#view-upd').hidden)}
+const confirmDiscard=()=>{if(MODE==='demo')return true;try{return window.confirm('Discard unsaved changes?')}catch(e){return true}};
+function updSaveBar(){const n=Object.keys(changes()).length;$('#saveTxt').textContent=n+(n===1?' change':' changes');$('#savebar').classList.toggle('show',n>0&&!$('#view-upd').hidden)}
 $('#discard').onclick=()=>{const U=S.upd;U.draft={...U.orig};renderUpd()};
 $('#saveBtn').onclick=async()=>{
   const U=S.upd,c=changes();if(!Object.keys(c).length)return;
-  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Menyimpan…';
+  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Saving…';
   try{
     const r=await api('saveStatus',{sid:U.sid,ic:U.ic||'',pin:S.admin||'',changes:c});
-    if(!r||!r.ok){toast((r&&r.msg)||'Gagal menyimpan');return}
+    if(!r||!r.ok){toast((r&&r.msg)||'Could not save');return}
     S.data.rec[U.sid]=r.rec||{};U.orig={...S.data.rec[U.sid]};U.draft={...U.orig};
-    renderUpd();refreshDash();toast('✓ '+(r.n||Object.keys(c).length)+' status disimpan');
-  }catch(e){toast('Ralat: '+(e.message||e))}
-  finally{btn.disabled=false;btn.textContent='Simpan'}
+    renderUpd();refreshDash();toast('✓ '+(r.n||Object.keys(c).length)+' status saved');
+  }catch(e){toast('Error: '+(e.message||e))}
+  finally{btn.disabled=false;btn.textContent='Save'}
 };
 function refreshDash(){renderTicker();const keep=pos;buildCarousel();pos=keep;layout();renderPanel()}
 
@@ -1163,13 +1163,13 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(b.dataset.
 
 /* ================= Mula ================= */
 async function boot(){
-  try{S.data=await api('getData')}catch(e){$('#loading').innerHTML='<div>Gagal memuatkan data.</div><small>'+esc(e.message||e)+'</small>';return}
+  try{S.data=await api('getData')}catch(e){$('#loading').innerHTML='<div>Could not load data.</div><small>'+esc(e.message||e)+'</small>';return}
   const semNo=b=>{const m=String(b.sem||'').match(/\d+/);return m?+m[0]:99},recent=id=>String(id).slice(1)+String(id)[0];
   S.data.batches.sort((a,b)=>(semNo(a)-semNo(b))||recent(b.id).localeCompare(recent(a.id)));
   const c=S.data.cfg;
   $('#nick').textContent=c.nick;$('#title').textContent=c.title;$('#sub').textContent=c.subtitle+' · '+c.org;
   if(c.logo){$('#logo').innerHTML=`<img src="${c.logo}" alt="Logo">`;$('#blogo').innerHTML=`<img src="${c.logo}" alt="">`}
-  $('#updAt').textContent='Data: '+new Date(S.data.at).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('#updAt').textContent='Data: '+new Date(S.data.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   renderTicker();
   if(MODE==='demo'){$('#demoBox').hidden=false;$('#upl').onchange=demoPhotos;}
   $('#loading').hidden=true;
@@ -1192,7 +1192,7 @@ const DEMO=(()=>{
   const M=['Aiman','Haziq','Danish','Irfan','Hakimi','Syafiq','Amirul','Faris','Luqman','Iqbal','Zikri','Akmal','Naim','Adam','Harith','Rayyan'];
   const F=['Aisyah','Nurul','Siti','Alya','Qistina','Damia','Humaira','Balqis','Irdina','Sofea','Maisarah','Insyirah'];
   const P=['Rahman','Ismail','Hassan','Yusof','Zainal','Hamid','Azman','Rashid','Kamal','Salleh','Osman','Hashim','Latif','Bakar'];
-  const batches=[['22026','Semester 1',0],['12026','Semester 2',1],['22025','Semester 3',2],['22024','Semester 5',3],['12024','Semester 6',4],['22023','Tamat',5]]
+  const batches=[['22026','Semester 1',0],['12026','Semester 2',1],['22025','Semester 3',2],['22024','Semester 5',3],['12024','Semester 6',4],['22023','Graduated',5]]
    .map(([id,sem,th],i)=>({id,name:'Intake '+id[0]+'/'+id.slice(1),sem,theme:th,emojis:EMOJI_SETS[i]}));
   const students=[],rec={};
   batches.forEach(b=>{const cur=parseInt(b.sem.replace(/\D/g,''))||6;const n=18+Math.floor(rnd()*12);
@@ -1210,10 +1210,10 @@ const DEMO=(()=>{
   return{
     getData:()=>JSON.parse(JSON.stringify(D)),
     getPhotos:()=>({}),
-    studentLogin:(sid,ic)=>ic.replace(/\D/g,'').length>=6?{ok:true,needMatric:false}:{ok:false,msg:'Demo: masukkan mana-mana nombor 6 digit atau lebih.'},
-    adminLogin:p=>p==='123456'?{ok:true}:{ok:false,msg:'Demo: PIN ialah 123456'},
+    studentLogin:(sid,ic)=>ic.replace(/\D/g,'').length>=6?{ok:true,needMatric:false}:{ok:false,msg:'Demo: enter any number of 6 or more digits.'},
+    adminLogin:p=>p==='123456'?{ok:true}:{ok:false,msg:'Demo: the PIN is 123456'},
     saveStatus:p=>{const r={...(D.rec[p.sid]||{})};Object.entries(p.changes).forEach(([k,v])=>{if(v)r[k]=v;else delete r[k]});D.rec[p.sid]=r;return{ok:true,n:Object.keys(p.changes).length,rec:r}},
-    setMyMatric:()=>({ok:false,msg:'Demo: tiada gambar.'})
+    setMyMatric:()=>({ok:false,msg:'Demo: no photos.'})
   };
 })();
 boot();
