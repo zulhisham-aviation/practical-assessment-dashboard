@@ -1,45 +1,50 @@
 # PRACTICAL ASSESSMENT DASHBOARD — ADTEC JTM Kampus Shah Alam
 
-Dashboard Practical Validation & Practical Assessment pelajar AMT, ikut batch dan individu, dengan gambar pelajar.
+Practical Validation & Practical Assessment dashboard for AMT students, by batch and by student, with student photos, a 3D turbofan progress model and batch analysis.
 
-| Bahagian | Di mana | Fungsi |
+| Part | Where | Role |
 |---|---|---|
-| Laman web | GitHub Pages (repo ini, Public) | Dashboard + borang kemaskini pelajar |
-| Data | Google Sheet **PA Tracker – Database** dalam Drive pemilik | Senarai batch, pelajar, status X/L, log (PERSENDIRIAN) |
-| Gambar | Folder Drive **022 GAMBAR STUDENT AMT** | Dibaca oleh Apps Script, dipaparkan dalam dashboard |
-| Penghubung | Google Apps Script (`apps-script/Code.gs`) | API JSON antara laman dan Sheet/Drive |
+| Website | GitHub Pages (this repo, public) | Dashboard + student update form |
+| Data | Google Sheet **PA Tracker – Database** in the owner's Drive | Batches, students, X/A/L status, log (PRIVATE) |
+| Photos | Drive folder **022 GAMBAR STUDENT AMT** | Read by Apps Script and shown in the dashboard |
+| Connector | Google Apps Script (`apps-script/Code.gs`) | JSON API between the website and the Sheet/Drive |
 
-Tiada data pelajar disimpan dalam GitHub. GitHub hanya menyimpan kod laman web.
+No student data is stored in GitHub. GitHub only holds the website code.
 
-## Langkah 1 — Apps Script
-1. Log masuk Google (akaun pemilik folder Drive) → https://script.google.com → **New project** → namakan `PA Tracker API`.
-2. Tampal semua isi `apps-script/Code.gs` → Save.
-3. Pilih fungsi **setup** → Run → Review permissions → Advanced → Go to project (unsafe) → Allow.
-   *Execution log* memaparkan pautan database dan **PIN pengajar**.
-4. Pilih **importAllFromTrackingFolder** → Run (import fail `Sem N - x/yyyy Practical Assessment Tracking`).
-5. Run **linkFromChecklists**: no. matrik diambil dari fail `AMT_xxxxx_checklist.docx` (padanan No. IC) dan gambar dipautkan. Pelajar juga boleh pautkan gambar sendiri di skrin Kemaskini.
-6. **Deploy → New deployment → Web app**: Execute as **Me**, Who has access **Anyone** → salin URL `/exec`.
+## Step 1 — Apps Script
+1. Sign in to Google (the account that owns the Drive folders) → https://script.google.com → **New project** → name it `PA Tracker API`.
+2. Paste all of `apps-script/Code.gs` → Save.
+3. Choose **setup** → Run → Review permissions → Advanced → Go to project (unsafe) → Allow.
+   The *Execution log* shows the database link and the **instructor PIN**.
+4. Run **importAllFromTrackingFolder** (imports the `Sem N - x/yyyy Practical Assessment Tracking` files).
+5. Run **linkFromChecklists**: matric numbers are taken from `AMT_xxxxx_checklist.docx` (matched by name within the batch) and photos are linked.
+6. Run **photosFromChecklists**: photos are taken straight from the checklists for students who still have none.
+7. **Deploy → New deployment → Web app**: Execute as **Me**, Who has access **Anyone** → copy the `/exec` URL.
 
-## Langkah 2 — Sambungkan laman
-Edit `config.js` dan tampal URL tadi ke dalam `API_URL`.
+## Step 2 — Connect the website
+Edit `config.js` and paste the URL into `API_URL`.
 
-## Langkah 3 — GitHub Pages
+## Step 3 — GitHub Pages
 Settings → Pages → Deploy from a branch → `main` / root → Save.
 - Dashboard: `https://zulhisham-aviation.github.io/practical-assessment-dashboard/`
-- Borang pelajar: `…/practical-assessment-dashboard/?page=update`
+- Student form: `…/practical-assessment-dashboard/?page=update`
 
-Tanpa `API_URL`, laman dibuka dalam **mod demo** (nama contoh).
+Without `API_URL`, the site opens in **demo mode** (sample names).
 
-## Tambah batch terbaharu
-1. Simpan checklist batch baharu dalam folder **022 GAMBAR STUDENT AMT** dengan nama `AMT_<batch>_checklist.docx` (cth. `AMT_12027_checklist.docx`), format jadual sama: BIL | GAMBAR | NAMA | NO. IC | NO MATRIK.
-2. Buka projek Apps Script **PA Tracker API** → pilih fungsi **importNewBatches** → Run.
-3. Siap. Batch muncul dalam dashboard bersama nama, No. KP, no. matrik dan gambar pelajar. Semester dikira automatik daripada tarikh intake (1/yyyy = Januari, 2/yyyy = Julai), dan susunan dashboard bermula dari Semester 1.
+## Adding the latest batch
+1. Save the new batch checklist in the **022 GAMBAR STUDENT AMT** folder as `AMT_<batch>_checklist.docx` (e.g. `AMT_12027_checklist.docx`), with the same table: NO | PHOTO | NAME | IC NO. | MATRIC NO.
+2. Open the **PA Tracker API** Apps Script project → choose **importNewBatches** → Run.
+3. Done. The batch appears with names, IC numbers, matric numbers and photos. The semester is worked out from the intake date (1/yyyy = January, 2/yyyy = July), and the dashboard is ordered from Semester 1 upwards.
 
-Tiada deploy semula diperlukan untuk menambah batch.
+No redeploy is needed to add a batch.
 
-## Status tugasan
-Setiap tugasan ada dua tanda berasingan: **Validation** dan **Assessment** (boleh ditanda serentak).
-Dalam sheet *Records*: `X` = Validation sahaja, `A` = Assessment sahaja, `L` = kedua-dua.
+## Task status
+Each task has two separate marks: **Validation** and **Assessment** (both can be ticked together).
+In the *Records* sheet: `X` = Validation only, `A` = Assessment only, `L` = both.
 
-## Kemaskini kod Apps Script
-Deploy → Manage deployments → Edit → Version: New version → Deploy (URL kekal sama).
+## Batch analysis
+Schedule status (on track / needs attention / behind), Validation → Assessment funnel, ready-for-assessment list, bottleneck tasks, Internal vs External, risk flags, 12-week trend and a student × task heatmap.
+"Due tasks" are the tasks from semesters before the batch's current semester.
+
+## Updating the Apps Script code
+Deploy → Manage deployments → Edit → Version: New version → Deploy (the URL stays the same).
