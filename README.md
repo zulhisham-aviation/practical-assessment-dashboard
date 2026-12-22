@@ -30,5 +30,16 @@ Settings → Pages → Deploy from a branch → `main` / root → Save.
 
 Tanpa `API_URL`, laman dibuka dalam **mod demo** (nama contoh).
 
+## Tambah batch terbaharu
+1. Simpan checklist batch baharu dalam folder **022 GAMBAR STUDENT AMT** dengan nama `AMT_<batch>_checklist.docx` (cth. `AMT_12027_checklist.docx`), format jadual sama: BIL | GAMBAR | NAMA | NO. IC | NO MATRIK.
+2. Buka projek Apps Script **PA Tracker API** → pilih fungsi **importNewBatches** → Run.
+3. Siap. Batch muncul dalam dashboard bersama nama, No. KP, no. matrik dan gambar pelajar. Semester dikira automatik daripada tarikh intake (1/yyyy = Januari, 2/yyyy = Julai), dan susunan dashboard bermula dari Semester 1.
+
+Tiada deploy semula diperlukan untuk menambah batch.
+
+## Status tugasan
+Setiap tugasan ada dua tanda berasingan: **Validation** dan **Assessment** (boleh ditanda serentak).
+Dalam sheet *Records*: `X` = Validation sahaja, `A` = Assessment sahaja, `L` = kedua-dua.
+
 ## Kemaskini kod Apps Script
 Deploy → Manage deployments → Edit → Version: New version → Deploy (URL kekal sama).
