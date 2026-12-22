@@ -96,11 +96,49 @@ function getData() {
   rows_(ss, SH.REC).forEach(r => {
     if (r.Status) (rec[r.StudentId] = rec[r.StudentId] || {})[String(r.Code).toUpperCase()] = r.Status;
   });
+  const act = activity_(ss, students);
   return {
+    last: act.last, weekly: act.weekly, recent: act.recent,
     cfg: { title: CONFIG.APP_TITLE, subtitle: CONFIG.APP_SUBTITLE, nick: CONFIG.TEACHER_NICK,
            org: CONFIG.ORG_NAME, logo: logo_(), cutout: CONFIG.REMOVE_PHOTO_BG },
     batches, tasks, students, rec, at: new Date().toISOString()
   };
+}
+
+/** Aktiviti: kemaskini terakhir setiap pelajar, kiraan mingguan V/A setiap batch, 20 kemaskini terkini. */
+function activity_(ss, students) {
+  const bySid = {};
+  students.forEach(s => bySid[s.id] = s);
+  const last = {}, weekly = {}, recent = [];
+  const tz = Session.getScriptTimeZone();
+  const V = x => x === 'X' || x === 'L', A = x => x === 'A' || x === 'L';
+  const rs = ss.getSheetByName(SH.REC), n = rs.getLastRow() - 1;
+  if (n > 0) rs.getRange(2, 1, n, 5).getValues().forEach(r => {
+    if (String(r[4]) === 'Import' || !(r[3] instanceof Date)) return;
+    const sid = String(r[0]), t = r[3].getTime();
+    if (!last[sid] || t > last[sid]) last[sid] = t;
+  });
+  Object.keys(last).forEach(k => last[k] = new Date(last[k]).toISOString());
+  const lg = ss.getSheetByName(SH.LOG), m = lg.getLastRow() - 1;
+  if (m > 0) {
+    const rows = lg.getRange(2, 1, m, 7).getValues();
+    rows.forEach(r => {
+      const s = bySid[String(r[1])];
+      if (!s || !(r[0] instanceof Date)) return;
+      const d = r[0], from = String(r[4] || ''), to = String(r[5] || '');
+      const wk = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+      const key = Utilities.formatDate(wk, tz, 'yyyy-MM-dd');
+      const w = (weekly[s.b] = weekly[s.b] || {}), c = (w[key] = w[key] || [0, 0]);
+      if (V(to) && !V(from)) c[0]++;
+      if (A(to) && !A(from)) c[1]++;
+    });
+    rows.slice(-25).reverse().forEach(r => {
+      const s = bySid[String(r[1])];
+      if (!s || !(r[0] instanceof Date) || recent.length >= 20) return;
+      recent.push({ t: r[0].toISOString(), b: s.b, name: s.name, code: String(r[3]), to: String(r[5] || '') });
+    });
+  }
+  return { last: last, weekly: weekly, recent: recent };
 }
 
 /** Gambar pelajar sebagai data URL (dari Drive, melalui akaun pemilik — fail kekal peribadi). */
